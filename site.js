@@ -14,6 +14,7 @@ const SITE = {
 	// Patreon supporters, added by hand: { name, tier, avatar? (media/patrons/, 64 px) } with tier cadet / helldiver / veteran / super_citizen; each name
 	// gets its rank icon (media/ranks/<tier>.svg), Super Citizens first and in yellow
 	supporters: [
+		{ name: 'Daniel', tier: 'helldiver', avatar: 'daniel.jpg' },
 		{ name: 'Don Xaviv', tier: 'cadet', avatar: 'don_xaviv.jpg' },
 		{ name: 'Jeffrey Haraway', tier: 'cadet', avatar: 'jeffrey_haraway.jpg' },
 	],
