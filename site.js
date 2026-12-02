@@ -20,6 +20,8 @@ const SITE = {
 	],
 	// newest first; each video is media/videos/<id>.mp4 with <id>.jpg as its poster
 	videos: [
+		{ id: 'ep43', title: 'Automatons, part 6' },
+		{ id: 'ep42', title: 'Automatons, part 5' },
 		{ id: 'ep41', title: 'Automatons, part 4' },
 		{ id: 'ep40', title: 'Automatons, part 3' },
 		{ id: 'ep39', title: 'Automatons, part 2' },
@@ -308,7 +310,7 @@ $('#supporters').innerHTML = sup.length === 0
 	: `<ul class="names">${sup.map(p => `<li class="${p.tier === 'super_citizen' ? 'super' : ''}"><img src="media/ranks/${p.tier}.svg" alt="${RANKS[p.tier]}" title="${RANKS[p.tier]}" width="20" height="20">${p.avatar ? `<img class="avatar" src="media/patrons/${p.avatar}" alt="" width="24" height="24" loading="lazy">` : ''}${esc(p.name)}</li>`).join('')}</ul>`;
 
 // the stratagem wall: every icon the mod has, its name on hover
-const ICONS = ['eagle_airstrike', 'orbital_precision_strike', 'resupply', 'machine_gun_sentry', 'expendable_anti_tank',
+const ICONS = ['eagle_airstrike', 'orbital_precision_strike', 'resupply', 'machine_gun_sentry', 'expendable_anti_tank', 'recoilless_rifle',
 	'hellbomb', 'eagle_500kg_bomb', 'orbital_railcannon_strike', 'orbital_laser', 'eagle_cluster_bomb', 'eagle_napalm_airstrike',
 	'eagle_strafing_run', 'eagle_110mm_rocket_pods', 'eagle_smoke_strike', 'orbital_120mm_barrage', 'orbital_380mm_barrage',
 	'orbital_walking_barrage', 'orbital_gatling_barrage', 'orbital_airburst_strike', 'orbital_napalm_barrage', 'orbital_gas_strike',
