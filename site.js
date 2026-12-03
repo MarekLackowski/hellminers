@@ -20,6 +20,7 @@ const SITE = {
 	],
 	// newest first; each video is media/videos/<id>.mp4 with <id>.jpg as its poster
 	videos: [
+		{ id: 'ep45', title: 'Automatons, part 8' },
 		{ id: 'ep44', title: 'Automatons, part 7' },
 		{ id: 'ep43', title: 'Automatons, part 6' },
 		{ id: 'ep42', title: 'Automatons, part 5' },
