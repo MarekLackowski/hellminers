@@ -17,6 +17,7 @@ const SITE = {
 		{ name: 'Daniel', tier: 'helldiver', avatar: 'daniel.jpg' },
 		{ name: 'Don Xaviv', tier: 'cadet', avatar: 'don_xaviv.jpg' },
 		{ name: 'Jeffrey Haraway', tier: 'cadet', avatar: 'jeffrey_haraway.jpg' },
+		{ name: 'Triston Ryan', tier: 'cadet' },
 	],
 	// newest first; each video is media/videos/<id>.mp4 with <id>.jpg as its poster
 	videos: [
