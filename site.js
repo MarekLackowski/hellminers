@@ -21,6 +21,7 @@ const SITE = {
 	],
 	// newest first; each video is media/videos/<id>.mp4 with <id>.jpg as its poster
 	videos: [
+		{ id: 'ep48', title: 'The Cyborg Hound' },
 		{ id: 'ep47', title: 'Automatons, part 10' },
 		{ id: 'ep46', title: 'Automatons, part 9' },
 		{ id: 'ep45', title: 'Automatons, part 8' },
