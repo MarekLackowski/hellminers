@@ -465,20 +465,36 @@ $('#supporters').innerHTML = sup.length === 0
 	? '<span class="dim">Your name could be here. Back Hellminers on Patreon and help decide what comes next.</span>'
 	: `<ul class="names">${sup.map(p => `<li class="${p.tier === 'super_citizen' ? 'super' : ''}"><img src="media/ranks/${p.tier}.svg" alt="${RANKS[p.tier]}" title="${RANKS[p.tier]}" width="20" height="20">${p.avatar ? `<img class="avatar" src="media/patrons/${p.avatar}" alt="" width="24" height="24" loading="lazy">` : ''}${esc(p.name)}</li>`).join('')}</ul>`;
 
-// the stratagem wall: every icon the mod has, its name on hover
-const ICONS = ['eagle_airstrike', 'orbital_precision_strike', 'resupply', 'machine_gun_sentry', 'expendable_anti_tank', 'recoilless_rifle',
-	'hellbomb', 'eagle_500kg_bomb', 'orbital_railcannon_strike', 'orbital_laser', 'eagle_cluster_bomb', 'eagle_napalm_airstrike',
-	'eagle_strafing_run', 'eagle_110mm_rocket_pods', 'eagle_smoke_strike', 'orbital_120mm_barrage', 'orbital_380mm_barrage',
-	'orbital_walking_barrage', 'orbital_gatling_barrage', 'orbital_airburst_strike', 'orbital_napalm_barrage', 'orbital_gas_strike',
-	'orbital_ems_strike', 'orbital_smoke_strike', 'gatling_sentry', 'autocannon_sentry', 'rocket_sentry', 'mortar_sentry',
-	'ems_mortar_sentry', 'gas_mortar_sentry', 'flame_sentry', 'laser_sentry', 'tesla_tower', 'hmg_emplacement',
-	'anti_personnel_minefield', 'shield_generator_pack', 'supply_pack', 'warp_pack', 'hover_pack', 'jump_pack',
-	'ballistic_shield', 'directional_shield', 'hellbomb_pack', 'guard_dog', 'guard_dog_rover', 'guard_dog_k9',
-	'guard_dog_hot_dog', 'guard_dog_breath', 'machine_gun', 'flamethrower', 'sterilizer', 'arc_thrower', 'laser_cannon',
-	'one_true_flag', 'seaf_artillery', 'incendiary_mines', 'anti_tank_mines', 'gas_mines', 'shield_generator_relay',
-	'anti_tank_emplacement', 'grenadier_battlement', 'cremator'];
-$('#icons').innerHTML = ICONS.map(i => `<img src="media/icons/${i}.png" width="64" height="64" alt="${i.replace(/_/g, ' ')}" title="${i.replace(/_/g, ' ')}" loading="lazy">`).join('');
-$('#icon-count').textContent = ICONS.length;
+// the stratagem wall, grouped as the game's own stratagem list (Marek, 2026-12-11: the flat wall "looked average");
+// every icon the mod has, its full name on hover and for screen readers
+const GROUPS = [
+	['Eagle', '#de7b6c', [['eagle_airstrike', 'Eagle Airstrike'], ['eagle_500kg_bomb', 'Eagle 500kg Bomb'], ['eagle_cluster_bomb', 'Eagle Cluster Bomb'],
+		['eagle_napalm_airstrike', 'Eagle Napalm Airstrike'], ['eagle_strafing_run', 'Eagle Strafing Run'], ['eagle_110mm_rocket_pods', 'Eagle 110mm Rocket Pods'],
+		['eagle_smoke_strike', 'Eagle Smoke Strike']]],
+	['Orbital', '#de7b6c', [['orbital_precision_strike', 'Orbital Precision Strike'], ['orbital_railcannon_strike', 'Orbital Railcannon Strike'], ['orbital_laser', 'Orbital Laser'],
+		['orbital_120mm_barrage', 'Orbital 120mm HE Barrage'], ['orbital_380mm_barrage', 'Orbital 380mm HE Barrage'], ['orbital_walking_barrage', 'Orbital Walking Barrage'],
+		['orbital_gatling_barrage', 'Orbital Gatling Barrage'], ['orbital_airburst_strike', 'Orbital Airburst Strike'], ['orbital_napalm_barrage', 'Orbital Napalm Barrage'],
+		['orbital_gas_strike', 'Orbital Gas Strike'], ['orbital_ems_strike', 'Orbital EMS Strike'], ['orbital_smoke_strike', 'Orbital Smoke Strike']]],
+	['Support weapons', '#49adc9', [['machine_gun', 'MG-43 Machine Gun'], ['expendable_anti_tank', 'EAT-17 Expendable Anti-Tank'], ['recoilless_rifle', 'GR-8 Recoilless Rifle'],
+		['flamethrower', 'FLAM-40 Flamethrower'], ['cremator', 'B/FLAM-80 Cremator'], ['sterilizer', 'TX-41 Sterilizer'], ['arc_thrower', 'ARC-3 Arc Thrower'],
+		['laser_cannon', 'LAS-98 Laser Cannon'], ['one_true_flag', 'CQC-1 One True Flag']]],
+	['Backpacks', '#49adc9', [['supply_pack', 'B-1 Supply Pack'], ['shield_generator_pack', 'SH-32 Shield Generator Pack'], ['ballistic_shield', 'SH-20 Ballistic Shield Backpack'],
+		['directional_shield', 'SH-51 Directional Shield'], ['jump_pack', 'LIFT-850 Jump Pack'], ['hover_pack', 'LIFT-860 Hover Pack'], ['warp_pack', 'LIFT-182 Warp Pack'],
+		['hellbomb_pack', 'B-100 Portable Hellbomb']]],
+	['Guard Dogs', '#49adc9', [['guard_dog', 'AX/AR-23 Guard Dog'], ['guard_dog_rover', 'AX/LAS-5 Guard Dog Rover'], ['guard_dog_k9', 'AX/ARC-3 Guard Dog K-9'],
+		['guard_dog_hot_dog', 'AX/FLAM-75 Guard Dog Hot Dog'], ['guard_dog_breath', 'AX/TX-13 Guard Dog Dog Breath']]],
+	['Sentries', '#679552', [['machine_gun_sentry', 'A/MG-43 Machine Gun Sentry'], ['gatling_sentry', 'A/G-16 Gatling Sentry'], ['autocannon_sentry', 'A/AC-8 Autocannon Sentry'],
+		['rocket_sentry', 'A/MLS-4X Rocket Sentry'], ['mortar_sentry', 'A/M-12 Mortar Sentry'], ['ems_mortar_sentry', 'A/M-23 EMS Mortar Sentry'],
+		['gas_mortar_sentry', 'A/GM-17 Gas Mortar Sentry'], ['flame_sentry', 'A/FLAM-40 Flame Sentry'], ['laser_sentry', 'A/LAS-98 Laser Sentry'], ['tesla_tower', 'A/ARC-3 Tesla Tower']]],
+	['Emplacements', '#679552', [['hmg_emplacement', 'E/MG-101 HMG Emplacement'], ['anti_tank_emplacement', 'E/AT-12 Anti-Tank Emplacement'],
+		['grenadier_battlement', 'E/GL-21 Grenadier Battlement'], ['shield_generator_relay', 'FX-12 Shield Generator Relay']]],
+	['Mines', '#679552', [['anti_personnel_minefield', 'MD-6 Anti-Personnel Minefield'], ['incendiary_mines', 'MD-I4 Incendiary Mines'],
+		['anti_tank_mines', 'MD-17 Anti-Tank Mines'], ['gas_mines', 'MD-8 Gas Mines']]],
+	['Mission', '#c9b269', [['resupply', 'Resupply'], ['eagle_rearm', 'Eagle Rearm'], ['hellbomb', 'NUX-223 Hellbomb'], ['seaf_artillery', 'SEAF Artillery']]],
+];
+$('#icons').innerHTML = GROUPS.map(([g, c, list]) => `<div class="sgroup" style="--c:${c}"><h3>${g} <span>${list.length}</span></h3><div class="row">` +
+	list.map(([i, n]) => `<img src="media/icons/${i}.png" width="64" height="64" alt="${n}" title="${n}" loading="lazy">`).join('') + '</div></div>').join('');
+$('#icon-count').textContent = GROUPS.reduce((t, [, , l]) => t + l.length, 0);
 
 // the enemy photos: a click opens the full-size one; the side arrows, the arrow keys or a swipe go through all of them in
 // order, as the video player does (Marek, 2026-11-10); a click anywhere else, Esc or the cross closes it
