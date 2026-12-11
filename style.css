@@ -53,14 +53,9 @@ h2.sub { margin-top: 64px; }
 .cards b { font: 400 40px/1 Anton, sans-serif; color: var(--yellow); }
 .cards h3 { margin: 6px 0 6px; font-size: 22px; }
 .cards p { margin: 0; color: var(--dim); font-size: 15px; }
-/* the stratagem wall in the game's groups: a row each, the name on the left, the edge in the group's icon colour */
-.wall { display: grid; gap: 8px; margin-top: 28px; }
-.sgroup { display: grid; grid-template-columns: 190px minmax(0, 1fr); align-items: center; gap: 14px; background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--c, var(--yellow)); padding: 10px 14px; }
-.sgroup h3 { margin: 0; font: 400 20px/1.1 Anton, sans-serif; text-transform: uppercase; letter-spacing: .04em; }
-.sgroup h3 span { color: var(--c, var(--yellow)); margin-left: 6px; }
-.sgroup .row { display: flex; flex-wrap: wrap; gap: 6px; }
-.sgroup img { width: 52px; height: 52px; image-rendering: pixelated; transition: transform .15s; }
-.sgroup img:hover { transform: scale(1.25); position: relative; z-index: 1; }
+.wall { display: grid; grid-template-columns: repeat(auto-fill, minmax(52px, 1fr)); gap: 8px; margin-top: 28px; }
+.wall img { image-rendering: pixelated; background: var(--panel); border: 1px solid var(--line); padding: 4px; transition: transform .15s; }
+.wall img:hover { transform: scale(1.25); border-color: var(--yellow); }
 .bugs { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
 figure { margin: 0; }
 .bugs figure { background: var(--panel); border: 1px solid var(--line); }
@@ -134,6 +129,7 @@ nav { padding-left: max(24px, env(safe-area-inset-left)); padding-right: max(24p
 .brand img { height: auto; }
 .hero-shot img { width: 100%; height: auto; }
 .bugs img { height: auto; }
+.wall img { width: 100%; height: auto; }
 
 /* patch notes fold: the latest open, older ones a tap away */
 details.note > summary { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; list-style: none; cursor: pointer; min-height: 44px; align-content: center; }
@@ -159,8 +155,7 @@ details.note > summary h3 { margin: 0; font-size: 24px; }
 	.cards b { font-size: 32px; }
 	h2.sub { margin-top: 48px; }
 	.bugs { grid-template-columns: repeat(2, 1fr); gap: 10px; }
-	.sgroup { grid-template-columns: minmax(0, 1fr); gap: 8px; }
-	.sgroup img { width: 44px; height: 44px; }
+	.wall { grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); gap: 6px; }
 	/* a video and a slice of the next one, so it reads as a row to swipe */
 	.video { flex-basis: 66vw; max-width: 280px; }
 	.videos { margin-right: -16px; padding-right: 16px; scroll-padding-left: 0; }
