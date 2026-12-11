@@ -476,7 +476,7 @@ const ICONS = ['eagle_airstrike', 'orbital_precision_strike', 'resupply', 'machi
 	'ballistic_shield', 'directional_shield', 'hellbomb_pack', 'guard_dog', 'guard_dog_rover', 'guard_dog_k9',
 	'guard_dog_hot_dog', 'guard_dog_breath', 'machine_gun', 'flamethrower', 'sterilizer', 'arc_thrower', 'laser_cannon',
 	'one_true_flag', 'seaf_artillery', 'incendiary_mines', 'anti_tank_mines', 'gas_mines', 'shield_generator_relay',
-	'anti_tank_emplacement', 'grenadier_battlement'];
+	'anti_tank_emplacement', 'grenadier_battlement', 'cremator'];
 $('#icons').innerHTML = ICONS.map(i => `<img src="media/icons/${i}.png" width="64" height="64" alt="${i.replace(/_/g, ' ')}" title="${i.replace(/_/g, ' ')}" loading="lazy">`).join('');
 $('#icon-count').textContent = ICONS.length;
 
