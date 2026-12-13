@@ -273,6 +273,12 @@ const SITE = {
 				'Helldivers are no longer knocked back by ordinary hits. You can run and dive while under fire.',
 				'Being hit no longer tilts the screen.',
 				'Stratagem Caller: using it in hand now puts it in its slot.',
+				'Hulks: new death. They scream and burn for 2.5 s, then the reactor explodes.',
+				'Hulks: destroying the heatsink no longer kills them at once. They limp on for up to 13 s before they die.',
+				'Troopers, Devastators, Berserkers, Scout Striders and Hulks: new death sounds from the game.',
+				'Troopers: new animations for staggering, ducking from close shots, standing idle, stuns and death.',
+				'Rocket Raiders now shoulder their launcher before firing.',
+				'Automaton rockets: new trail.',
 			] },
 			{ title: 'Fixes', items: [
 				'Fixed shots landing on the very edge of an enemy part counting on the wrong part (a rocket into a belly hit the turret instead).',
