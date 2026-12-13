@@ -20,6 +20,7 @@ const SITE = {
 		{ name: 'Jeffrey Haraway', tier: 'cadet', avatar: 'jeffrey_haraway.jpg' },
 		{ name: 'Triston Ryan', tier: 'cadet', avatar: 'triston_ryan.jpg' },
 		{ name: 'ВЕСЕЛУХА', tier: 'cadet', avatar: 'veselukha.jpg' },
+		{ name: 'jayjayheroemerald', tier: 'cadet', avatar: 'jayjayheroemerald.jpg' },
 	],
 	// newest first; each video is media/videos/<id>.mp4 with <id>.jpg as its poster
 	videos: [
