@@ -184,6 +184,10 @@ const SITE = {
 				'/hellminers range: a line of every enemy to test weapons on',
 			] },
 			{ title: 'Changes', items: [
+				'Every sentry and emplacement has a new hand-built Minecraft-style model, with sounds and behaviour reworked to match Helldivers 2.',
+				'HMG Emplacement, Anti-Tank Emplacement and Grenadier Battlement: the gunner now stands or sits at the gun, with the Helldivers 2 crosshair, hit markers and armour. The Anti-Tank Emplacement has a scope on right click.',
+				'The Grenadier Battlement’s plates unfold one by one and stop when they meet terrain.',
+				'Sentries and emplacements can be destroyed by friendly fire.',
 				'The GR-8 Recoilless Rifle now uses its sounds from the game, for both firing and reloading.',
 				'Explosions, Chargers, Stalkers, Pouncers, Brood Commanders, Bile Titans, Impalers and Devastator punches now ragdoll Helldivers.',
 				'Explosions now throw ragdolled Helldivers away from the blast.',
