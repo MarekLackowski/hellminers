@@ -9,6 +9,7 @@ const SITE = {
 		tiktok: 'https://www.tiktok.com/@godu_clips',
 		kofi: 'https://ko-fi.com/mareklackowski',
 		patreon: 'https://www.patreon.com/cw/GoDuuu',
+		patreonJoin: 'https://www.patreon.com/cw/GoDuuu/membership', // the backers list's "Join them" link
 		beta: 'https://www.patreon.com/posts/hellminers-beta-172140879', // the free beta post
 	},
 	// Patreon supporters, added by hand: { name, tier, avatar? (media/patrons/, 64 px) } with tier cadet / helldiver / veteran / super_citizen; each name
