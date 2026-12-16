@@ -25,6 +25,7 @@ const SITE = {
 	],
 	// newest first; each video is media/videos/<id>.mp4 with <id>.jpg as its poster
 	videos: [
+		{ id: 'ep53', title: 'The Quasar Cannon' },
 		{ id: 'ep52', title: 'Every emplacement, rebuilt' },
 		{ id: 'ep51', title: 'Every sentry, rebuilt' },
 		{ id: 'ep50', title: 'The Cremator' },
