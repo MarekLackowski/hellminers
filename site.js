@@ -111,6 +111,7 @@ const SITE = {
 				'CQC-20 Breaching Hammer',
 				'B/MD C4 Pack',
 				'MS-11 Solo Silo',
+				'BOM-30 Stone Burner',
 				'Every support weapon and its backpack has a hand-built Minecraft-style model, laid part by part over the model from the game.',
 				'Support weapon backpacks show the ammunition left in them, as in the game.',
 			] },
