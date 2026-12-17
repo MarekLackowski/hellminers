@@ -118,7 +118,6 @@ const SITE = {
 				'Support weapon backpacks show the ammunition left in them, as in the game.',
 			] },
 			{ title: 'New enemies', items: [
-				'Assault Raider: an Automaton with a fusion pistol, a heat blade and a jump pack that explodes when shot.',
 				'Hulk Bruiser: a walking fortress with a fusion autocannon and a rocket launcher.',
 				'Hulk Scorcher: a Hulk that sprints at you with a flamethrower and a rotary saw.',
 				'Hulk Obliterator: a Hulk with two rocket launchers.',
@@ -148,8 +147,8 @@ const SITE = {
 				'Enemies turn at their Helldivers 2 turn rates and step round on the spot with the turning animations from the game; tanks slow down while they turn.',
 				'Tanks are solid: you cannot walk into their hull.',
 				'Enemies warn each other: one that spots you tells its nearby allies where you are, and they come looking.',
-				'Troopers, MG Raiders, Rocket Raiders, Commissars, Assault Raiders, Devastators and Hulk Bruisers fire with their own weapon sounds from the game.',
-				'Troopers talk: idle and combat chatter, a search call when they come looking, death cries and footsteps, all from the game; the Assault Raider’s jump pack sounds as in the game.',
+				'Troopers, MG Raiders, Rocket Raiders, Commissars, Devastators and Hulk Bruisers fire with their own weapon sounds from the game.',
+				'Troopers talk: idle and combat chatter, a search call when they come looking, death cries and footsteps, all from the game.',
 				'Jump-pack Automatons land close to you, each in a different spot, instead of all flying straight at you.',
 				'Devastators and Hulks have their voices from the game: idle and combat chatter, and for Devastators a call when they spot you, pained grunts and a death cry.',
 				'Every Automaton gun now fires with its own sound from the game: Hulk autocannons and rockets, the Heavy Devastator’s machine gun, the Rocket Devastator’s pods, the Annihilator’s cannon and machine guns, the Shredder, the Barrager and the Scout Strider, with the tail as each burst ends.',
