@@ -199,6 +199,7 @@ const SITE = {
 				'Fire panic: enemies in the stream of a flamethrower or the 40-K Meltagun are slowed by 50% and move and attack at random. Hulks, Striders and tanks are immune.',
 				'Burning Heavy: napalm now burns for 200 damage per second for 1 second, on top of normal fire.',
 				'Block damage setting: the game rule hellminers:block_damage and a button in Options',
+				'Battle cries',
 			] },
 			{ title: 'Changes', items: [
 				'Every sentry and emplacement has a new hand-built Minecraft-style model, with sounds and behaviour reworked to match Helldivers 2.',
@@ -287,6 +288,8 @@ const SITE = {
 				'Troopers: new animations for staggering, ducking from close shots, standing idle, stuns and death.',
 				'Rocket Raiders now shoulder their launcher before firing.',
 				'Automaton rockets: new trail.',
+				'LIFT-182 Warp Pack: the warp now blasts whatever stands where you come out, and the pack lets off steam while it cools.',
+				'Continuous fire sounds now loop seamlessly: M-1000 Maxigun, B/FLAM-80 Cremator, FLAM-40 Flamethrower, TX-41 Sterilizer, LAS-98 Laser Cannon, the sentries and the Guard Dogs.',
 			] },
 			{ title: 'Fixes', items: [
 				'Fixed shots landing on the very edge of an enemy part counting on the wrong part (a rocket into a belly hit the turret instead).',
