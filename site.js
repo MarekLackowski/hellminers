@@ -25,6 +25,7 @@ const SITE = {
 	],
 	// newest first; each video is media/videos/<id>.mp4 with <id>.jpg as its poster
 	videos: [
+		{ id: 'ep57', title: 'Every backpack, rebuilt' },
 		{ id: 'ep56', title: 'The Maxigun' },
 		{ id: 'ep55', title: 'The Autocannon' },
 		{ id: 'ep54', title: 'The Stone Burner' },
