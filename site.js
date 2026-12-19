@@ -25,6 +25,7 @@ const SITE = {
 	],
 	// newest first; each video is media/videos/<id>.mp4 with <id>.jpg as its poster
 	videos: [
+		{ id: 'ep58', title: 'The Solo Silo' },
 		{ id: 'ep57', title: 'Every backpack, rebuilt' },
 		{ id: 'ep56', title: 'The Maxigun' },
 		{ id: 'ep55', title: 'The Autocannon' },
@@ -542,7 +543,7 @@ const GROUPS = [
 		['rocket_sentry', 'A/MLS-4X Rocket Sentry'], ['mortar_sentry', 'A/M-12 Mortar Sentry'], ['ems_mortar_sentry', 'A/M-23 EMS Mortar Sentry'],
 		['gas_mortar_sentry', 'A/GM-17 Gas Mortar Sentry'], ['flame_sentry', 'A/FLAM-40 Flame Sentry'], ['laser_sentry', 'A/LAS-98 Laser Sentry'], ['tesla_tower', 'A/ARC-3 Tesla Tower']]],
 	['Emplacements', [['hmg_emplacement', 'E/MG-101 HMG Emplacement'], ['anti_tank_emplacement', 'E/AT-12 Anti-Tank Emplacement'],
-		['grenadier_battlement', 'E/GL-21 Grenadier Battlement'], ['shield_generator_relay', 'FX-12 Shield Generator Relay']]],
+		['grenadier_battlement', 'E/GL-21 Grenadier Battlement'], ['shield_generator_relay', 'FX-12 Shield Generator Relay'], ['solo_silo', 'MS-11 Solo Silo']]],
 	['Mines', [['anti_personnel_minefield', 'MD-6 Anti-Personnel Minefield'], ['incendiary_mines', 'MD-I4 Incendiary Mines'],
 		['anti_tank_mines', 'MD-17 Anti-Tank Mines'], ['gas_mines', 'MD-8 Gas Mines']]],
 	['Mission', [['resupply', 'Resupply'], ['eagle_rearm', 'Eagle Rearm'], ['hellbomb', 'NUX-223 Hellbomb'], ['seaf_artillery', 'SEAF Artillery']]],
