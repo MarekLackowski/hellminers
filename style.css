@@ -308,3 +308,13 @@ details.note > summary h3 { flex: 1; min-width: 0; }
 .backers-join:hover { text-decoration: underline; }
 @media (max-width: 820px) { .backers-in { padding: 14px 16px; gap: 10px; } .backers-title { font-size: 19px; width: 100%; } }
 .names li img.avatar { width: 24px; height: 24px; border-radius: 50%; border: 1px solid var(--yellow); object-fit: cover; }
+
+/* Super Citizens: a spotlight of their own before the chips (2026-12-20) */
+#supporters .spot { display: inline-flex; align-items: center; gap: 14px; margin: 0 18px 10px 0; padding: 8px 20px 8px 8px; vertical-align: middle;
+	border: 2px solid var(--yellow); border-radius: 48px; background: radial-gradient(circle at 44px 50%, rgba(255,233,0,.28), transparent 70%), var(--bg);
+	box-shadow: 0 0 22px rgba(255,233,0,.35); }
+#supporters .spot-av { width: 72px; height: 72px; border-radius: 50%; border: 3px solid var(--yellow); object-fit: cover; box-shadow: 0 0 16px rgba(255,233,0,.6); }
+#supporters .spot span { display: flex; flex-direction: column; font: 400 26px/1.1 Anton, sans-serif; text-transform: uppercase; color: var(--yellow); letter-spacing: .02em; }
+#supporters .spot small { display: inline-flex; align-items: center; gap: 6px; font: 600 12px Barlow, sans-serif; letter-spacing: .18em; color: #fff; opacity: .85; }
+@media (prefers-reduced-motion: no-preference) { #supporters .spot { animation: spot-glow 3s ease-in-out infinite; } }
+@keyframes spot-glow { 50% { box-shadow: 0 0 34px rgba(255,233,0,.6); } }

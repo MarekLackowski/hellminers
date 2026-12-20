@@ -15,6 +15,7 @@ const SITE = {
 	// Patreon supporters, added by hand: { name, tier, avatar? (media/patrons/, 64 px) } with tier cadet / helldiver / veteran / super_citizen; each name
 	// gets its rank icon (media/ranks/<tier>.svg), Super Citizens first and in yellow
 	supporters: [
+		{ name: 'Stube Arkion', tier: 'super_citizen', avatar: 'stube_arkion.jpg' }, // the first Super Citizen (2026-12-20), avatar 192 px
 		{ name: 'Tim Trost', tier: 'veteran', avatar: 'tim_trost.jpg' },
 		{ name: 'Daniel', tier: 'helldiver', avatar: 'daniel.jpg' },
 		{ name: 'Don Xaviv', tier: 'cadet', avatar: 'don_xaviv.jpg' },
@@ -518,7 +519,8 @@ const order = Object.keys(RANKS);
 const sup = SITE.supporters.slice().sort((x, y) => order.indexOf(x.tier) - order.indexOf(y.tier));
 $('#supporters').innerHTML = sup.length === 0
 	? '<span class="dim">Your name could be here. Back Hellminers on Patreon and help decide what comes next.</span>'
-	: `<ul class="names">${sup.map(p => `<li class="${p.tier === 'super_citizen' ? 'super' : ''}"><img src="media/ranks/${p.tier}.svg" alt="${RANKS[p.tier]}" title="${RANKS[p.tier]}" width="20" height="20">${p.avatar ? `<img class="avatar" src="media/patrons/${p.avatar}" alt="" width="24" height="24" loading="lazy">` : ''}${esc(p.name)}</li>`).join('')}</ul>`;
+	: sup.filter(p => p.tier === 'super_citizen').map(p => `<div class="spot">${p.avatar ? `<img class="spot-av" src="media/patrons/${p.avatar}" alt="" width="72" height="72">` : ''}<span><small><img src="media/ranks/super_citizen.svg" alt="" width="16" height="16">Super Citizen</small>${esc(p.name)}</span></div>`).join('')
+	+ `<ul class="names">${sup.filter(p => p.tier !== 'super_citizen').map(p => `<li class="${p.tier === 'super_citizen' ? 'super' : ''}"><img src="media/ranks/${p.tier}.svg" alt="${RANKS[p.tier]}" title="${RANKS[p.tier]}" width="20" height="20">${p.avatar ? `<img class="avatar" src="media/patrons/${p.avatar}" alt="" width="24" height="24" loading="lazy">` : ''}${esc(p.name)}</li>`).join('')}</ul>`;
 
 // the stratagem wall: every icon the mod has in one compact grid, ordered as the game lists them (Eagle, Orbital, support
 // weapons, backpacks, Guard Dogs, sentries, emplacements, mines, mission; Marek, 2026-12-11: the order, not group panels),
