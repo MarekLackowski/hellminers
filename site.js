@@ -200,6 +200,8 @@ const SITE = {
 				'Burning Heavy: napalm now burns for 200 damage per second for 1 second, on top of normal fire.',
 				'Block damage setting: the game rule hellminers:block_damage and a button in Options',
 				'Battle cries',
+				'Minecraft 26.3 version.',
+				'Soundtrack as a separate resource pack for the CurseForge version. Without it, Minecraft’s own music plays.',
 			] },
 			{ title: 'Changes', items: [
 				'Every sentry and emplacement has a new hand-built Minecraft-style model, with sounds and behaviour reworked to match Helldivers 2.',
@@ -290,6 +292,10 @@ const SITE = {
 				'LIFT-182 Warp Pack: the warp now blasts whatever stands where you come out, and the pack lets off steam while it cools.',
 				'Continuous fire sounds now loop seamlessly: M-1000 Maxigun, B/FLAM-80 Cremator, FLAM-40 Flamethrower, TX-41 Sterilizer, LAS-98 Laser Cannon, the sentries and the Guard Dogs.',
 			] },
+			{ title: 'Experimental', items: [
+				'New first-person animations for the AR-23 Liberator and the P-2 Peacemaker. Off by default: Options > Hellminers... > Experimental Features.',
+				'Warrior and Scavenger: new Minecraft-style models. Off by default: Options > Hellminers... > Experimental Features.',
+			] },
 			{ title: 'Fixes', items: [
 				'Fixed shots landing on the very edge of an enemy part counting on the wrong part (a rocket into a belly hit the turret instead).',
 				'Fixed the FAF-14 Spear’s missile circling its target instead of hitting it.',
@@ -304,6 +310,7 @@ const SITE = {
 				'Fixed a Guard Dog drone being left behind after teleporting or changing dimension.',
 				'Fixed burning ground keeping enemies on fire forever.',
 				'Fixed Automaton and Terminid poses resetting at low frame rates.',
+				'Fixed the stratagem ball sinking out of view in first person while you hold it.',
 			] },
 		] },
 		{ date: '2026-10-12', title: 'Version 0.3.0', sections: [
