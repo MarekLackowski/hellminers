@@ -11,6 +11,7 @@ const SITE = {
 		patreon: 'https://www.patreon.com/cw/GoDuuu',
 		patreonJoin: 'https://www.patreon.com/cw/GoDuuu/membership', // the backers list's "Join them" link
 		beta: 'https://www.patreon.com/posts/hellminers-beta-172140879', // the free beta post
+		soundtrack: '', // the free public soundtrack post (the zip the CurseForge version needs); its hero button stays hidden while empty
 	},
 	// Patreon supporters, added by hand: { name, tier, avatar? (media/patrons/, 64 px) } with tier cadet / helldiver / veteran / super_citizen; each name
 	// gets its rank icon (media/ranks/<tier>.svg), Super Citizens first and in yellow
@@ -201,7 +202,7 @@ const SITE = {
 				'Block damage setting: the game rule hellminers:block_damage and a button in Options',
 				'Battle cries',
 				'Minecraft 26.3 version.',
-				'Soundtrack as a separate resource pack for the CurseForge version. Without it, Minecraft’s own music plays.',
+				'Soundtrack as a separate resource pack for the CurseForge version: the Soundtrack button at the top of this page. Without it, Minecraft’s own music plays.',
 			] },
 			{ title: 'Changes', items: [
 				'Every sentry and emplacement has a new hand-built Minecraft-style model, with sounds and behaviour reworked to match Helldivers 2.',
@@ -407,6 +408,7 @@ $('#ver-big').textContent = 'v' + SITE.version;
 for (const [key, url] of Object.entries(SITE.links)) {
 	for (const a of document.querySelectorAll(`[data-link="${key}"]`)) {
 		if (url) { a.href = url; a.target = '_blank'; a.rel = 'noopener'; }
+		else if (a.hasAttribute('data-hide-empty')) a.remove();
 		else { a.classList.add('soon'); a.removeAttribute('href'); a.querySelector('small').textContent = 'coming soon'; }
 	}
 }
