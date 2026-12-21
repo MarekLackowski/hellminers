@@ -524,10 +524,12 @@ if (SITE.supporters.length === 0) $('.backers-join').textContent = 'Become a sup
 const RANKS = { super_citizen: 'Super Citizen', veteran: 'Veteran', helldiver: 'Helldiver', cadet: 'Cadet' };
 const order = Object.keys(RANKS);
 const sup = SITE.supporters.slice().sort((x, y) => order.indexOf(x.tier) - order.indexOf(y.tier));
+const av = p => p.avatar ? `<img class="av" src="media/patrons/${p.avatar}" alt="" width="30" height="30" loading="lazy">` : `<i class="av">${esc([...p.name][0])}</i>`;
+const tiers = ['veteran', 'helldiver', 'cadet'].map(t => [t, sup.filter(p => p.tier === t)]).filter(([, l]) => l.length);
 $('#supporters').innerHTML = sup.length === 0
 	? '<span class="dim">Your name could be here. Back Hellminers on Patreon and help decide what comes next.</span>'
-	: sup.filter(p => p.tier === 'super_citizen').map(p => `<div class="spot">${p.avatar ? `<img class="spot-av" src="media/patrons/${p.avatar}" alt="" width="72" height="72">` : ''}<span><small><img src="media/ranks/super_citizen.svg" alt="" width="16" height="16">Super Citizen</small>${esc(p.name)}</span></div>`).join('')
-	+ `<ul class="names">${sup.filter(p => p.tier !== 'super_citizen').map(p => `<li class="${p.tier === 'super_citizen' ? 'super' : ''}"><img src="media/ranks/${p.tier}.svg" alt="${RANKS[p.tier]}" title="${RANKS[p.tier]}" width="20" height="20">${p.avatar ? `<img class="avatar" src="media/patrons/${p.avatar}" alt="" width="24" height="24" loading="lazy">` : ''}${esc(p.name)}</li>`).join('')}</ul>`;
+	: `<div class="sc">${sup.filter(p => p.tier === 'super_citizen').map(p => `<div class="spot">${p.avatar ? `<img class="spot-av" src="media/patrons/${p.avatar}" alt="" width="84" height="84">` : ''}<span><small><img src="media/ranks/super_citizen.svg" alt="" width="16" height="16">Super Citizen</small>${esc(p.name)}</span></div>`).join('')}</div>`
+	+ `<div class="tiers">${tiers.map(([t, l]) => `<div class="tier tier-${t}"><h4><img src="media/ranks/${t}.svg" alt="">${RANKS[t]}${l.length > 1 ? 's' : ''}<b>${l.length}</b></h4><ul>${l.map(p => `<li>${av(p)}<span title="${esc(p.name)}">${esc(p.name)}</span></li>`).join('')}</ul></div>`).join('')}</div>`;
 
 // the stratagem wall: every icon the mod has in one compact grid, ordered as the game lists them (Eagle, Orbital, support
 // weapons, backpacks, Guard Dogs, sentries, emplacements, mines, mission; Marek, 2026-12-11: the order, not group panels),

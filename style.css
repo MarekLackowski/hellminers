@@ -185,12 +185,6 @@ details.note > summary h3 { flex: 1; min-width: 0; }
 	.bugs figcaption { font-size: 12px; padding: 4px 6px; line-height: 1.2; }
 }
 
-/* supporters: names in a wrapping row, Super Citizens in yellow */
-#supporters h3 { font-size: 20px; margin: 18px 0 8px; }
-#supporters .dim { color: var(--dim); }
-.names { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
-.names li { background: var(--panel); border: 1px solid var(--line); padding: 4px 12px; }
-.names.super li { border-color: var(--yellow); color: var(--yellow); font-family: Anton, sans-serif; text-transform: uppercase; }
 
 /* --- 2026-10-15: hero reel, video cards + player, scroll reveal (motion with a purpose, off for reduced motion) --- */
 .hero-shot { position: relative; }
@@ -291,30 +285,54 @@ details.note > summary h3 { flex: 1; min-width: 0; }
 @media (max-width: 820px) { .pl-vol { display: none; } }
 @media (prefers-reduced-motion: reduce) { .reel-dot { animation: none; } }
 
-/* supporters with rank icons (2026-10-19) */
-.names li { display: inline-flex; align-items: center; gap: 8px; }
-.names li img { width: 20px; height: 20px; flex: none; }
-.names li.super { border-color: var(--yellow); color: var(--yellow); font-family: Anton, sans-serif; text-transform: uppercase; }
-
-/* supporters band right under the hero (2026-10-19): hazard edges, names as chips, a join link */
+/* supporters band right under the hero (2026-10-19; laid out again 2026-12-21: the Super Citizen card broke on phones):
+   the title and the join link on one line, the Super Citizens' cards, then one column per rank */
 .backers { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background:
 	repeating-linear-gradient(-45deg, var(--yellow) 0 10px, #111 10px 20px) top / 100% 4px no-repeat,
 	repeating-linear-gradient(-45deg, var(--yellow) 0 10px, #111 10px 20px) bottom / 100% 4px no-repeat, var(--panel); }
-.backers-in { max-width: 1120px; margin: 0 auto; padding: 18px 24px; display: flex; align-items: center; gap: 14px 22px; flex-wrap: wrap; }
-.backers-title { font: 400 22px Anton, sans-serif; text-transform: uppercase; color: var(--yellow); letter-spacing: .03em; }
-.backers #supporters { flex: 1; min-width: 0; }
-.backers .names li { background: var(--bg); }
-.backers-join { font: 600 15px Barlow, sans-serif; color: var(--yellow); text-decoration: none; white-space: nowrap; }
+.backers-in { max-width: 1120px; margin: 0 auto; padding: 26px 24px 24px; display: grid; grid-template-columns: 1fr auto;
+	grid-template-areas: "title join" "list list"; align-items: center; gap: 16px 22px; }
+.backers-title { grid-area: title; font: 400 24px Anton, sans-serif; text-transform: uppercase; color: var(--yellow); letter-spacing: .03em; }
+.backers #supporters { grid-area: list; min-width: 0; display: grid; grid-template-columns: minmax(260px, 330px) 1fr; gap: 20px 28px; align-items: start; }
+.backers-join { grid-area: join; font: 600 15px Barlow, sans-serif; color: var(--yellow); text-decoration: none; white-space: nowrap; }
 .backers-join:hover { text-decoration: underline; }
-@media (max-width: 820px) { .backers-in { padding: 14px 16px; gap: 10px; } .backers-title { font-size: 19px; width: 100%; } }
-.names li img.avatar { width: 24px; height: 24px; border-radius: 50%; border: 1px solid var(--yellow); object-fit: cover; }
+#supporters .dim { color: var(--dim); grid-column: 1 / -1; }
 
-/* Super Citizens: a spotlight of their own before the chips (2026-12-20) */
-#supporters .spot { display: inline-flex; align-items: center; gap: 14px; margin: 0 18px 10px 0; padding: 8px 20px 8px 8px; vertical-align: middle;
-	border: 2px solid var(--yellow); border-radius: 48px; background: radial-gradient(circle at 44px 50%, rgba(255,233,0,.28), transparent 70%), var(--bg);
-	box-shadow: 0 0 22px rgba(255,233,0,.35); }
-#supporters .spot-av { width: 72px; height: 72px; border-radius: 50%; border: 3px solid var(--yellow); object-fit: cover; box-shadow: 0 0 16px rgba(255,233,0,.6); }
-#supporters .spot span { display: flex; flex-direction: column; font: 400 26px/1.1 Anton, sans-serif; text-transform: uppercase; color: var(--yellow); letter-spacing: .02em; }
-#supporters .spot small { display: inline-flex; align-items: center; gap: 6px; font: 600 12px Barlow, sans-serif; letter-spacing: .18em; color: #fff; opacity: .85; }
+/* Super Citizens: a card each, avatar glowing */
+#supporters .sc { display: grid; gap: 12px; }
+#supporters .spot { display: flex; align-items: center; gap: 16px; padding: 14px 18px 14px 14px; min-width: 0;
+	border: 2px solid var(--yellow); background: radial-gradient(circle at 58px 50%, rgba(255,233,0,.22), transparent 65%), var(--bg);
+	box-shadow: 0 0 22px rgba(255,233,0,.3); clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px)); }
+#supporters .spot-av { width: 84px; height: 84px; flex: none; border-radius: 50%; border: 3px solid var(--yellow); object-fit: cover; box-shadow: 0 0 16px rgba(255,233,0,.6); }
+#supporters .spot span { display: flex; flex-direction: column; gap: 4px; min-width: 0; font: 400 30px/1.05 Anton, sans-serif; text-transform: uppercase;
+	color: var(--yellow); letter-spacing: .02em; overflow-wrap: anywhere; }
+#supporters .spot small { display: flex; align-items: center; gap: 6px; white-space: nowrap; font: 600 12px Barlow, sans-serif; letter-spacing: .16em; color: #fff; opacity: .85; }
 @media (prefers-reduced-motion: no-preference) { #supporters .spot { animation: spot-glow 3s ease-in-out infinite; } }
-@keyframes spot-glow { 50% { box-shadow: 0 0 34px rgba(255,233,0,.6); } }
+@keyframes spot-glow { 50% { box-shadow: 0 0 34px rgba(255,233,0,.55); } }
+
+/* the other ranks: a column each with its badge, names as rows */
+#supporters .tiers { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px 20px; min-width: 0; }
+#supporters .tier h4 { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; padding-bottom: 8px; border-bottom: 1px solid var(--line);
+	font: 600 13px Barlow, sans-serif; letter-spacing: .16em; text-transform: uppercase; color: #fff; }
+#supporters .tier h4 img { width: 18px; height: 18px; }
+#supporters .tier h4 b { margin-left: auto; font-weight: 600; color: var(--dim); letter-spacing: 0; }
+#supporters .tier ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+#supporters .tier li { display: flex; align-items: center; gap: 10px; min-width: 0; padding: 6px 10px 6px 6px; background: var(--bg); border: 1px solid var(--line); font-size: 15px; }
+#supporters .tier li span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#supporters .tier .av { width: 30px; height: 30px; flex: none; border-radius: 50%; object-fit: cover; border: 1px solid var(--line);
+	display: grid; place-items: center; background: var(--panel); color: var(--dim); font: 600 13px Barlow, sans-serif; }
+#supporters .tier-veteran li { border-color: rgba(255,233,0,.5); }
+#supporters .tier-veteran .av { border-color: var(--yellow); }
+#supporters .tier-helldiver .av { border-color: rgba(255,233,0,.5); }
+
+@media (max-width: 820px) {
+	.backers-in { grid-template-columns: 1fr; grid-template-areas: "title" "list" "join"; padding: 20px 16px; gap: 14px; }
+	.backers-title { font-size: 21px; }
+	.backers #supporters { grid-template-columns: 1fr; }
+	#supporters .tiers { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 12px; }   /* Veteran and Helldiver side by side */
+	#supporters .tier-cadet { grid-column: 1 / -1; }
+	#supporters .tier-cadet ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	#supporters .spot-av { width: 72px; height: 72px; }
+	#supporters .spot span { font-size: 26px; }
+	.backers-join { justify-self: center; padding: 10px 18px; border: 1px solid var(--yellow); }
+}
