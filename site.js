@@ -12,6 +12,14 @@ const SITE = {
 		patreonJoin: 'https://www.patreon.com/cw/GoDuuu/membership', // the backers list's "Join them" link
 		beta: 'https://www.patreon.com/posts/hellminers-beta-172140879', // the free beta post
 	},
+	// on the page but not in the download yet: each gets a small tag with this version, gone by itself once `version` reaches it
+	next: {
+		version: '0.4.0',
+		stratagems: ['recoilless_rifle', 'cremator', 'autocannon', 'maxigun', 'apex', 'quasar_cannon', 'stone_burner', 'solo_silo', 'breaching_hammer'],
+		enemies: ['hulk_bruiser', 'hulk_scorcher', 'hulk_obliterator', 'jet_trooper', 'jet_mg_raider', 'jet_commissar', 'jet_devastator', 'jet_hulk_bruiser', 'jet_hulk_scorcher',
+			'pyro_trooper', 'incendiary_rocket_raider', 'conflagration_devastator', 'incendiary_mg_devastator', 'hulk_firebomber', 'scout_strider', 'reinforced_scout_strider',
+			'war_strider', 'radical', 'agitator', 'vox_engine', 'annihilator_tank', 'shredder_tank', 'barrager_tank', 'factory_strider', 'cyborg_hound'],
+	},
 	// Patreon supporters, added by hand: { name, tier, avatar? (media/patrons/, 64 px) } with tier cadet / helldiver / veteran / super_citizen; each name
 	// gets its rank icon (media/ranks/<tier>.svg), Super Citizens first and in yellow
 	supporters: [
@@ -515,7 +523,7 @@ if (!still && 'IntersectionObserver' in window) {
 }
 
 $('#notes').innerHTML = SITE.patchNotes.filter(n => !n.draft).map((n, i) => `
-	<details class="note${i === 0 ? ' latest' : ''}"${i === 0 ? ' open' : ''}>
+	<details class="note${i === 0 ? ' latest' : ''}"${i === 0 && !matchMedia('(max-width: 820px)').matches ? ' open' : ''}>
 		<summary><time>${n.date}</time><h3>${esc(n.title)}</h3>${i === 0 ? '<span class="tag">latest</span>' : ''}</summary>
 		${n.sections.map(s => `<h4>${esc(s.title)}</h4><ul>${s.items.map(t => `<li>${esc(t)}</li>`).join('')}</ul>`).join('')}
 	</details>`).join('');
@@ -561,8 +569,32 @@ const GROUPS = [
 	['Mission', [['resupply', 'Resupply'], ['eagle_rearm', 'Eagle Rearm'], ['hellbomb', 'NUX-223 Hellbomb'], ['seaf_artillery', 'SEAF Artillery']]],
 ];
 const ICONS = GROUPS.flatMap(([, list]) => list);
-$('#icons').innerHTML = ICONS.map(([i, n]) => `<img src="media/icons/${i}.png" width="64" height="64" alt="${n}" title="${n}" loading="lazy">`).join('');
+const NEXT = SITE.next && SITE.next.version !== SITE.version ? SITE.next : null;
+$('#icons').innerHTML = ICONS.map(([i, n]) => {
+	const soon = NEXT && NEXT.stratagems.includes(i), t = soon ? `${n} (coming in ${NEXT.version})` : n;
+	return `<span${soon ? ` class="soon" data-v="${NEXT.version}"` : ''}><img src="media/icons/${i}.png" width="64" height="64" alt="${t}" title="${t}" loading="lazy"></span>`;
+}).join('');
 $('#icon-count').textContent = ICONS.length;
+
+// the enemies: the tag of the next version, and on phones only a few of each faction until "Show all" is tapped
+const TOP = ['scavenger', 'warrior', 'hunter', 'stalker', 'charger', 'bile_titan', 'trooper', 'devastator', 'berserker', 'hulk_bruiser', 'factory_strider', 'vox_engine'];
+for (const grid of document.querySelectorAll('.bugs')) {
+	const all = [...grid.children];
+	for (const f of all) {
+		const id = f.querySelector('.zoom').dataset.big.match(/(\w+)\.jpg$/)[1];
+		if (TOP.includes(id)) f.classList.add('top');
+		if (NEXT && NEXT.enemies.includes(id)) { f.classList.add('soon'); f.dataset.v = NEXT.version; }
+	}
+	const more = document.createElement('button');
+	more.type = 'button'; more.className = 'btn more'; more.textContent = `Show all ${all.length}`;
+	more.addEventListener('click', () => { grid.classList.add('all'); more.remove(); });
+	grid.after(more);
+}
+if (NEXT) {
+	const left = { stratagems: NEXT.stratagems.length, enemies: NEXT.enemies.length };
+	for (const el of document.querySelectorAll('[data-next]')) el.textContent = `${left[el.dataset.next]} of them coming in ${NEXT.version}`;
+	$('#next-key').innerHTML = `<i>${NEXT.version}</i> Not in the download yet, coming in the next version.`;
+}
 
 // the enemy photos: a click opens the full-size one; the side arrows, the arrow keys or a swipe go through all of them in
 // order, as the video player does (Marek, 2026-11-10); a click anywhere else, Esc or the cross closes it
