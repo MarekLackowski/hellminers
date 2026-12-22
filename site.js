@@ -582,10 +582,10 @@ const TOP = ['scavenger', 'warrior', 'hunter', 'stalker', 'charger', 'bile_titan
 for (const grid of document.querySelectorAll('.bugs')) {
 	const all = [...grid.children];
 	for (const f of all) {
-		const id = f.querySelector('.zoom').dataset.big.match(/(\w+)\.jpg$/)[1];
+		const z = f.querySelector('.zoom'), id = z.dataset.big.match(/(\w+)\.jpg$/)[1];
 		if (TOP.includes(id)) f.classList.add('top');
-		if (NEXT && NEXT.enemies.includes(id)) { f.classList.add('soon'); f.dataset.v = NEXT.version; }
-		if (NEXT && NEXT.models.includes(id)) { f.classList.add('soon'); f.dataset.v = `New model ${NEXT.version}`; }
+		if (NEXT && NEXT.enemies.includes(id)) { z.classList.add('soon'); z.dataset.v = NEXT.version; }
+		if (NEXT && NEXT.models.includes(id)) { z.classList.add('soon'); z.dataset.v = `New model ${NEXT.version}`; }
 	}
 	const more = document.createElement('button');
 	more.type = 'button'; more.className = 'btn more'; more.textContent = `Show all ${all.length}`;

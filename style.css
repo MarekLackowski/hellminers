@@ -353,7 +353,7 @@ details.note > summary h3 { flex: 1; min-width: 0; }
 .key i { margin-right: 6px; }
 .soon { position: relative; }
 .soon::after { content: attr(data-v); position: absolute; right: 0; top: 0; z-index: 1; pointer-events: none; }
-.bugs .soon::after { right: 6px; top: 6px; font-size: 13px; line-height: 20px; padding: 0 7px; }
+.bugs .soon::after { right: 0; top: auto; bottom: 0; font-size: 13px; line-height: 20px; padding: 0 7px; }
 .wall .soon::after { font-size: 9px; line-height: 12px; padding: 0 3px; }
 .btn.more { display: none; }
 
@@ -378,6 +378,6 @@ details.note > summary h3 { flex: 1; min-width: 0; }
 	.wall img { padding: 2px; }
 	.wall .soon::after { font-size: 8px; line-height: 10px; padding: 0 2px; }
 	.bugs:not(.all) figure:not(.top) { display: none; }
-	.bugs .soon::after { right: 3px; top: 3px; font-size: 10px; line-height: 15px; padding: 0 4px; }
+	.bugs .soon::after { font-size: 10px; line-height: 15px; padding: 0 4px; }
 	.btn.more { display: flex; justify-content: center; min-height: 48px; margin-top: 10px; background: none; font-size: 18px; }
 }
