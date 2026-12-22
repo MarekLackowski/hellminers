@@ -582,7 +582,7 @@ const TOP = ['scavenger', 'warrior', 'hunter', 'stalker', 'charger', 'bile_titan
 for (const grid of document.querySelectorAll('.bugs')) {
 	const all = [...grid.children];
 	for (const f of all) {
-		const z = f.querySelector('.zoom'), id = z.dataset.big.match(/(\w+)\.jpg$/)[1];
+		const z = f.querySelector('.zoom'), id = z.dataset.big.match(/(\w+)\.jpg/)[1];
 		if (TOP.includes(id)) f.classList.add('top');
 		if (NEXT && NEXT.enemies.includes(id)) { z.classList.add('soon'); z.dataset.v = NEXT.version; }
 		if (NEXT && NEXT.models.includes(id)) { z.classList.add('soon'); z.dataset.v = `New model ${NEXT.version}`; }
