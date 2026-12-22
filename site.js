@@ -19,6 +19,7 @@ const SITE = {
 		enemies: ['hulk_bruiser', 'hulk_scorcher', 'hulk_obliterator', 'jet_trooper', 'jet_mg_raider', 'jet_commissar', 'jet_devastator', 'jet_hulk_bruiser', 'jet_hulk_scorcher',
 			'pyro_trooper', 'incendiary_rocket_raider', 'conflagration_devastator', 'incendiary_mg_devastator', 'hulk_firebomber', 'scout_strider', 'reinforced_scout_strider',
 			'war_strider', 'radical', 'agitator', 'vox_engine', 'annihilator_tank', 'shredder_tank', 'barrager_tank', 'factory_strider', 'cyborg_hound'],
+		models: ['scavenger', 'warrior', 'trooper', 'marauder', 'mg_raider', 'rocket_raider', 'commissar', 'brawler', 'devastator', 'heavy_devastator', 'rocket_devastator', 'berserker'],   // already in the download, shown here with the new model
 	},
 	// Patreon supporters, added by hand: { name, tier, avatar? (media/patrons/, 64 px) } with tier cadet / helldiver / veteran / super_citizen; each name
 	// gets its rank icon (media/ranks/<tier>.svg), Super Citizens first and in yellow
@@ -584,6 +585,7 @@ for (const grid of document.querySelectorAll('.bugs')) {
 		const id = f.querySelector('.zoom').dataset.big.match(/(\w+)\.jpg$/)[1];
 		if (TOP.includes(id)) f.classList.add('top');
 		if (NEXT && NEXT.enemies.includes(id)) { f.classList.add('soon'); f.dataset.v = NEXT.version; }
+		if (NEXT && NEXT.models.includes(id)) { f.classList.add('soon'); f.dataset.v = `New model ${NEXT.version}`; }
 	}
 	const more = document.createElement('button');
 	more.type = 'button'; more.className = 'btn more'; more.textContent = `Show all ${all.length}`;

@@ -9,7 +9,7 @@ Everything that changes lives in the `SITE` block at the top of `site.js`:
 - `version` and `stage`
 - `links`: YouTube, TikTok, Ko-fi and Patreon. An empty link shows "coming soon".
 - `supporters`: patrons, added by hand as `{ name, tier }` (tier `cadet`, `helldiver`, `veteran`, `super_citizen`). Each gets its rank icon from `media/ranks/<tier>.svg`, highest rank first; Super Citizens in yellow.
-- `next`: what the page shows but the download does not have yet; each gets a small version tag, which disappears by itself once `version` reaches it.
+- `next`: what the page shows but the download does not have yet; each gets a small version tag (`models` = already in the download, but photographed with its new model), which disappears by itself once `version` reaches it.
 - `videos`: each one is `media/videos/<id>.mp4` with `<id>.jpg` as its poster.
 - `patchNotes`: newest first. Each entry has `sections` (`New stratagems`, `Added`, `Changes`, `Fixes`), each a list of lines.
 
