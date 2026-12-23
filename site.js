@@ -15,7 +15,7 @@ const SITE = {
 	// on the page but not in the download yet: each gets a small tag with this version, gone by itself once `version` reaches it
 	next: {
 		version: '0.4.0',
-		stratagems: ['recoilless_rifle', 'cremator', 'autocannon', 'maxigun', 'apex', 'quasar_cannon', 'stone_burner', 'solo_silo', 'breaching_hammer'],
+		stratagems: ['recoilless_rifle', 'cremator', 'autocannon', 'maxigun', 'apex', 'quasar_cannon', 'stone_burner', 'solo_silo', 'breaching_hammer', 'defoliation_tool'],
 		enemies: ['hulk_bruiser', 'hulk_scorcher', 'hulk_obliterator', 'jet_trooper', 'jet_mg_raider', 'jet_commissar', 'jet_devastator', 'jet_hulk_bruiser', 'jet_hulk_scorcher',
 			'pyro_trooper', 'incendiary_rocket_raider', 'conflagration_devastator', 'incendiary_mg_devastator', 'hulk_firebomber', 'scout_strider', 'reinforced_scout_strider',
 			'war_strider', 'radical', 'agitator', 'vox_engine', 'annihilator_tank', 'shredder_tank', 'barrager_tank', 'factory_strider', 'cyborg_hound'],
@@ -35,6 +35,7 @@ const SITE = {
 	],
 	// newest first; each video is media/videos/<id>.mp4 with <id>.jpg as its poster
 	videos: [
+		{ id: 'ep61', title: 'The Defoliation Tool' },
 		{ id: 'ep60', title: 'The Breaching Hammer' },
 		{ id: 'ep59', title: 'The Apex' },
 		{ id: 'ep58', title: 'The Solo Silo' },
@@ -554,7 +555,7 @@ const GROUPS = [
 		['orbital_gas_strike', 'Orbital Gas Strike'], ['orbital_ems_strike', 'Orbital EMS Strike'], ['orbital_smoke_strike', 'Orbital Smoke Strike']]],
 	['Support weapons', [['machine_gun', 'MG-43 Machine Gun'], ['expendable_anti_tank', 'EAT-17 Expendable Anti-Tank'], ['recoilless_rifle', 'GR-8 Recoilless Rifle'],
 		['flamethrower', 'FLAM-40 Flamethrower'], ['cremator', 'B/FLAM-80 Cremator'], ['sterilizer', 'TX-41 Sterilizer'], ['autocannon', 'AC-8 Autocannon'], ['maxigun', 'M-1000 Maxigun'], ['apex', 'AMW-20 Apex'], ['arc_thrower', 'ARC-3 Arc Thrower'],
-		['laser_cannon', 'LAS-98 Laser Cannon'], ['quasar_cannon', 'LAS-99 Quasar Cannon'], ['stone_burner', 'BOM-30 Stone Burner'], ['solo_silo', 'MS-11 Solo Silo'], ['one_true_flag', 'CQC-1 One True Flag'], ['breaching_hammer', 'CQC-20 Breaching Hammer']]],
+		['laser_cannon', 'LAS-98 Laser Cannon'], ['quasar_cannon', 'LAS-99 Quasar Cannon'], ['stone_burner', 'BOM-30 Stone Burner'], ['solo_silo', 'MS-11 Solo Silo'], ['one_true_flag', 'CQC-1 One True Flag'], ['breaching_hammer', 'CQC-20 Breaching Hammer'], ['defoliation_tool', 'CQC-9 Defoliation Tool']]],
 	['Backpacks', [['supply_pack', 'B-1 Supply Pack'], ['shield_generator_pack', 'SH-32 Shield Generator Pack'], ['ballistic_shield', 'SH-20 Ballistic Shield Backpack'],
 		['directional_shield', 'SH-51 Directional Shield'], ['jump_pack', 'LIFT-850 Jump Pack'], ['hover_pack', 'LIFT-860 Hover Pack'], ['warp_pack', 'LIFT-182 Warp Pack'],
 		['hellbomb_pack', 'B-100 Portable Hellbomb']]],
