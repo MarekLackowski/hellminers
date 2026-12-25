@@ -35,6 +35,7 @@ const SITE = {
 	],
 	// newest first; each video is media/videos/<id>.mp4 with <id>.jpg as its poster
 	videos: [
+		{ id: 'xmas26', title: 'Christmas teaser' },
 		{ id: 'ep62', title: 'The Bot Drop' },
 		{ id: 'ep61', title: 'The Defoliation Tool' },
 		{ id: 'ep60', title: 'The Breaching Hammer' },
