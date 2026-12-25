@@ -577,7 +577,7 @@ const GROUPS = [
 const ICONS = GROUPS.flatMap(([, list]) => list);
 const NEXT = SITE.next && SITE.next.version !== SITE.version ? SITE.next : null;
 
-// the release countdown under the menu; at zero it says "any moment now" until the release makes `version` the new one
+// the release countdown in the hero; at zero it says "any moment now" until the release makes `version` the new one
 if (NEXT && NEXT.release) {
 	const end = Date.parse(NEXT.release);
 	$('#cd-ver').textContent = NEXT.version;
@@ -585,7 +585,7 @@ if (NEXT && NEXT.release) {
 	const nums = document.querySelectorAll('#cd-nums b');
 	const tick = () => {
 		const s = Math.max(0, Math.ceil((end - Date.now()) / 1000));
-		[s / 86400, s / 3600 % 24, s / 60 % 60, s % 60].forEach((v, i) => { nums[i].textContent = String(Math.floor(v)).padStart(2, '0'); });
+		[s / 86400, s / 3600 % 24, s / 60 % 60, s % 60].forEach((v, i) => { nums[i].innerHTML = String(Math.floor(v)).padStart(2, '0').replace(/\d/g, '<i>$&</i>'); });
 		if (s) return;
 		$('#cd-lead').textContent = 'drops any moment now';
 		$('#cd-nums').hidden = true;
