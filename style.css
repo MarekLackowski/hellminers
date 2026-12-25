@@ -381,3 +381,15 @@ details.note > summary h3 { flex: 1; min-width: 0; }
 	.bugs .soon::after { font-size: 10px; line-height: 15px; padding: 0 4px; }
 	.btn.more { display: flex; justify-content: center; min-height: 48px; margin-top: 10px; background: none; font-size: 18px; }
 }
+
+/* the release countdown under the menu */
+.countdown { padding: 40px 16px 34px; text-align: center; border-bottom: 1px solid var(--line);
+	background: linear-gradient(rgba(8, 9, 10, .74), rgba(8, 9, 10, .74)), url(media/countdown.jpg) center / cover; }
+.countdown p { margin: 0; font-family: Anton, Impact, sans-serif; letter-spacing: .02em; text-transform: uppercase; }
+.cd-title { font-size: clamp(24px, 4vw, 34px); line-height: 1.15; }
+.cd-nums { display: flex; justify-content: center; gap: clamp(14px, 4vw, 48px); margin: 14px 0 16px; font-family: Anton, Impact, sans-serif; text-transform: uppercase; }
+.cd-nums[hidden] { display: none; }
+.cd-nums b { display: block; min-width: 1.05em; font-size: clamp(56px, 13vw, 124px); line-height: 1; font-weight: 400; color: var(--yellow); font-variant-numeric: tabular-nums; }
+.cd-nums span { font-size: 16px; }
+.cd-also { display: flex; justify-content: center; align-items: center; gap: 8px; font-size: 20px; line-height: 1.2; }
+.cd-also svg { width: 30px; height: 30px; fill: #f16436; }

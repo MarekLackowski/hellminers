@@ -15,6 +15,7 @@ const SITE = {
 	// on the page but not in the download yet: each gets a small tag with this version, gone by itself once `version` reaches it
 	next: {
 		version: '0.4.0',
+		release: '2026-12-31T17:30:00+01:00', // the countdown's zero, Polish time
 		stratagems: ['recoilless_rifle', 'cremator', 'autocannon', 'maxigun', 'apex', 'quasar_cannon', 'stone_burner', 'solo_silo', 'breaching_hammer', 'defoliation_tool', 'epoch'],
 		enemies: ['hulk_bruiser', 'hulk_scorcher', 'hulk_obliterator', 'jet_trooper', 'jet_mg_raider', 'jet_commissar', 'jet_devastator', 'jet_hulk_bruiser', 'jet_hulk_scorcher',
 			'pyro_trooper', 'incendiary_rocket_raider', 'conflagration_devastator', 'incendiary_mg_devastator', 'hulk_firebomber', 'scout_strider', 'reinforced_scout_strider',
@@ -575,6 +576,25 @@ const GROUPS = [
 ];
 const ICONS = GROUPS.flatMap(([, list]) => list);
 const NEXT = SITE.next && SITE.next.version !== SITE.version ? SITE.next : null;
+
+// the release countdown under the menu; at zero it says "any moment now" until the release makes `version` the new one
+if (NEXT && NEXT.release) {
+	const end = Date.parse(NEXT.release);
+	$('#cd-ver').textContent = NEXT.version;
+	$('#cd-nums').innerHTML = ['days', 'hours', 'minutes', 'seconds'].map(n => `<div><b></b><span>${n}</span></div>`).join('');
+	const nums = document.querySelectorAll('#cd-nums b');
+	const tick = () => {
+		const s = Math.max(0, Math.ceil((end - Date.now()) / 1000));
+		[s / 86400, s / 3600 % 24, s / 60 % 60, s % 60].forEach((v, i) => { nums[i].textContent = String(Math.floor(v)).padStart(2, '0'); });
+		if (s) return;
+		$('#cd-lead').textContent = 'drops any moment now';
+		$('#cd-nums').hidden = true;
+		clearInterval(timer);
+	};
+	const timer = setInterval(tick, 1000);
+	tick();
+	$('#countdown').hidden = false;
+}
 $('#icons').innerHTML = ICONS.map(([i, n]) => {
 	const soon = NEXT && NEXT.stratagems.includes(i), t = soon ? `${n} (coming in ${NEXT.version})` : n;
 	return `<span${soon ? ` class="soon" data-v="${NEXT.version}"` : ''}><img src="media/icons/${i}.png" width="64" height="64" alt="${t}" title="${t}" loading="lazy"></span>`;
