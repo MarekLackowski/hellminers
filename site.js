@@ -26,7 +26,7 @@ const SITE = {
 	supporters: [
 		{ name: 'Stube Arkion', tier: 'super_citizen', avatar: 'stube_arkion.jpg' }, // the first Super Citizen (2026-12-20), avatar 192 px
 		{ name: 'Tim Trost', tier: 'veteran', avatar: 'tim_trost.jpg' },
-		{ name: 'Daniel', tier: 'helldiver', avatar: 'daniel.jpg' },
+		{ name: 'Daniel', tier: 'super_citizen', avatar: 'daniel.jpg' },
 		{ name: 'Don Xaviv', tier: 'cadet', avatar: 'don_xaviv.jpg' },
 		{ name: 'Jeffrey Haraway', tier: 'cadet', avatar: 'jeffrey_haraway.jpg' },
 		{ name: 'Triston Ryan', tier: 'cadet', avatar: 'triston_ryan.jpg' },
@@ -35,6 +35,7 @@ const SITE = {
 	],
 	// newest first; each video is media/videos/<id>.mp4 with <id>.jpg as its poster
 	videos: [
+		{ id: 'ep62', title: 'The Bot Drop' },
 		{ id: 'ep61', title: 'The Defoliation Tool' },
 		{ id: 'ep60', title: 'The Breaching Hammer' },
 		{ id: 'ep59', title: 'The Apex' },
