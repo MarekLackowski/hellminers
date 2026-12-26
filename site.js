@@ -36,6 +36,7 @@ const SITE = {
 	],
 	// newest first; each video is media/videos/<id>.mp4 with <id>.jpg as its poster
 	videos: [
+		{ id: 'ep64', title: 'New Liberator animations' },
 		{ id: 'ep63', title: 'The Epoch' },
 		{ id: 'xmas26', title: 'Christmas teaser' },
 		{ id: 'ep62', title: 'The Bot Drop' },
