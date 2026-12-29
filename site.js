@@ -37,6 +37,7 @@ const SITE = {
 	],
 	// newest first; each video is media/videos/<id>.mp4 with <id>.jpg as its poster
 	videos: [
+		{ id: 'ep67', title: 'Every Guard Dog' },
 		{ id: 'ep66', title: 'The Bug Breach' },
 		{ id: 'ep65', title: 'Homing weapons' },
 		{ id: 'ep64', title: 'New Liberator animations' },
