@@ -29,6 +29,7 @@ const SITE = {
 	// newest first; each video is media/videos/<id>.mp4 with <id>.jpg as its poster
 	videos: [
 		{ id: 'release040', title: '0.4.0 is out' },
+		{ id: 'ep68', title: 'The Leveller' },
 		{ id: 'ep67', title: 'Every Guard Dog' },
 		{ id: 'ep66', title: 'The Bug Breach' },
 		{ id: 'ep65', title: 'Homing weapons' },
