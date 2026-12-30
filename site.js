@@ -16,7 +16,7 @@ const SITE = {
 	next: {
 		version: '0.4.0',
 		release: '2026-12-31T17:30:00+01:00', // the countdown's zero, Polish time
-		stratagems: ['recoilless_rifle', 'cremator', 'autocannon', 'maxigun', 'apex', 'quasar_cannon', 'stone_burner', 'solo_silo', 'breaching_hammer', 'defoliation_tool', 'epoch'],
+		stratagems: ['recoilless_rifle', 'cremator', 'autocannon', 'maxigun', 'apex', 'quasar_cannon', 'stone_burner', 'solo_silo', 'breaching_hammer', 'defoliation_tool', 'epoch', 'leveller'],
 		enemies: ['hulk_bruiser', 'hulk_scorcher', 'hulk_obliterator', 'jet_trooper', 'jet_mg_raider', 'jet_commissar', 'jet_devastator', 'jet_hulk_bruiser', 'jet_hulk_scorcher',
 			'pyro_trooper', 'incendiary_rocket_raider', 'conflagration_devastator', 'incendiary_mg_devastator', 'hulk_firebomber', 'scout_strider', 'reinforced_scout_strider',
 			'war_strider', 'radical', 'agitator', 'vox_engine', 'annihilator_tank', 'shredder_tank', 'barrager_tank', 'factory_strider', 'cyborg_hound'],
@@ -37,6 +37,7 @@ const SITE = {
 	],
 	// newest first; each video is media/videos/<id>.mp4 with <id>.jpg as its poster
 	videos: [
+		{ id: 'ep68', title: 'The Leveller' },
 		{ id: 'ep67', title: 'Every Guard Dog' },
 		{ id: 'ep66', title: 'The Bug Breach' },
 		{ id: 'ep65', title: 'Homing weapons' },
@@ -562,7 +563,7 @@ const GROUPS = [
 		['orbital_120mm_barrage', 'Orbital 120mm HE Barrage'], ['orbital_380mm_barrage', 'Orbital 380mm HE Barrage'], ['orbital_walking_barrage', 'Orbital Walking Barrage'],
 		['orbital_gatling_barrage', 'Orbital Gatling Barrage'], ['orbital_airburst_strike', 'Orbital Airburst Strike'], ['orbital_napalm_barrage', 'Orbital Napalm Barrage'],
 		['orbital_gas_strike', 'Orbital Gas Strike'], ['orbital_ems_strike', 'Orbital EMS Strike'], ['orbital_smoke_strike', 'Orbital Smoke Strike']]],
-	['Support weapons', [['machine_gun', 'MG-43 Machine Gun'], ['expendable_anti_tank', 'EAT-17 Expendable Anti-Tank'], ['recoilless_rifle', 'GR-8 Recoilless Rifle'],
+	['Support weapons', [['machine_gun', 'MG-43 Machine Gun'], ['expendable_anti_tank', 'EAT-17 Expendable Anti-Tank'], ['leveller', 'EAT-411 Leveller'], ['recoilless_rifle', 'GR-8 Recoilless Rifle'],
 		['flamethrower', 'FLAM-40 Flamethrower'], ['cremator', 'B/FLAM-80 Cremator'], ['sterilizer', 'TX-41 Sterilizer'], ['autocannon', 'AC-8 Autocannon'], ['maxigun', 'M-1000 Maxigun'], ['apex', 'AMW-20 Apex'], ['arc_thrower', 'ARC-3 Arc Thrower'],
 		['laser_cannon', 'LAS-98 Laser Cannon'], ['quasar_cannon', 'LAS-99 Quasar Cannon'], ['epoch', 'PLAS-45 Epoch'], ['stone_burner', 'BOM-30 Stone Burner'], ['solo_silo', 'MS-11 Solo Silo'], ['one_true_flag', 'CQC-1 One True Flag'], ['breaching_hammer', 'CQC-20 Breaching Hammer'], ['defoliation_tool', 'CQC-9 Defoliation Tool']]],
 	['Backpacks', [['supply_pack', 'B-1 Supply Pack'], ['shield_generator_pack', 'SH-32 Shield Generator Pack'], ['ballistic_shield', 'SH-20 Ballistic Shield Backpack'],
