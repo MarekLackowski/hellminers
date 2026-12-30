@@ -10,8 +10,7 @@ const SITE = {
 		kofi: 'https://ko-fi.com/mareklackowski',
 		patreon: 'https://www.patreon.com/cw/GoDuuu',
 		patreonJoin: 'https://www.patreon.com/cw/GoDuuu/membership', // the backers list's "Join them" link
-		// TODO 31 Dec: the free 0.4.0 post's own address; until then Marek's Patreon page, where that post is on top
-		beta: 'https://www.patreon.com/cw/GoDuuu',
+		beta: 'https://www.patreon.com/GoDuuu/posts/hellminers-v0-4-179851450', // the free 0.4.0 post (mod zips and the soundtrack), public from 31 Dec 17:25
 		curseforge: 'https://www.curseforge.com/minecraft/mc-mods/hellminers',
 	},
 	// Patreon supporters, added by hand: { name, tier, avatar? (media/patrons/, 64 px) } with tier cadet / helldiver / veteran / super_citizen; each name
