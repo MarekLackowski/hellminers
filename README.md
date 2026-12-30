@@ -34,7 +34,8 @@ The version being built is one patch-note entry with `draft: true`: changes are 
 ## The 0.4.0 page (2026-12-31)
 
 - `#new` shows the version's big things with pictures from `media/new/`; swap its cards and the nav link for the next big version.
-- `#play` has the two ways to install (CurseForge app, by hand) and the first four steps in the game.
+- `#play` has the two ways to install (CurseForge app, by hand), the music pack and the first four steps in the game.
+- `#music` is where players of the CurseForge version (which has no music) find the free resource pack. Its button uses `links.beta`, the free post that holds the mod and the pack. Keep the anchor: other pages may link to it.
 - Automatons use the red accent (`--red`), everything else stays yellow.
 
 ## Caching

@@ -379,9 +379,11 @@ details.note > summary h3 { flex: 1; min-width: 0; }
 @media (min-width: 821px) {
 	.hero-text { display: flex; flex-direction: column; }
 	.hero-text .buttons { order: 3; margin: 0 0 22px; }
+	.hero-text .hint { order: 3; }
 	.hero-text .status { order: 4; }
 	.hero-text .when { order: 5; }
-	.hero .btn { padding-left: 18px; padding-right: 18px; }
+	.hero .btn { padding-left: 14px; padding-right: 14px; }
+	.hero .buttons { gap: 10px; }
 	.hero .btn small { white-space: nowrap; }
 	.hero .btn:not(.yellow):not(:hover) { background: rgba(14, 15, 16, .78); }
 }
@@ -389,7 +391,14 @@ details.note > summary h3 { flex: 1; min-width: 0; }
 	header.hero { padding-top: 32px; }
 	.logo { width: 190px; }
 }
-@media (min-width: 1100px) { .hero .buttons { flex-wrap: nowrap; } }
+@media (min-width: 1180px) { .hero .buttons { flex-wrap: nowrap; } }
+.hint { margin: -10px 0 20px; font-size: 16px; }
+.pat .ico { fill: #ff424d; }
+.pat:hover .ico { fill: #111; }
+.way.music { margin-top: 16px; border-top-color: #ff424d; }
+.music > p { margin: 10px 0 0; color: var(--dim); }
+.music .btn { margin-top: 0; }
+.music .fine { font-size: 14px; }
 .cf .ico { fill: #f16436; }
 .cf:hover .ico { fill: #111; }
 @media (min-width: 1100px) {
@@ -447,6 +456,8 @@ h2.bot span { color: var(--red); }
 	.release b { font-size: 34px; }
 	/* four buttons two by two, so YouTube and TikTok stay on the first screen */
 	.hero .buttons { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+	.hero .btn.pat { grid-column: 1 / -1; justify-content: center; }
+	.hero-text .hint { order: 3; margin: -4px 0 18px; }
 	.hero .btn { padding: 8px 10px; gap: 9px; font-size: 19px; }
 	.hero .btn small { font-size: 10px; letter-spacing: 0; }
 	.hero .ico { width: 22px; height: 22px; }

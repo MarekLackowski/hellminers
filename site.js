@@ -133,7 +133,7 @@ const SITE = {
 				'MS-11 Solo Silo',
 				'BOM-30 Stone Burner',
 			] },
-			{ title: 'New enemies', count: 25, items: [   // lines hold whole brigades
+			{ title: 'New enemies', count: 26, items: [   // lines hold whole brigades
 				'Hulk Bruiser',
 				'Hulk Scorcher',
 				'Hulk Obliterator',
@@ -148,6 +148,7 @@ const SITE = {
 				'Jet Brigade: Jet Trooper, Jet MG Raider, Jet Commissar, Jet Devastator, Jet Hulk Bruiser, Jet Hulk Scorcher',
 				'Incineration Corps: Pyro Trooper, Incendiary Rocket Raider, Conflagration Devastator, Incendiary MG Devastator, Hulk Firebomber',
 				'Cyborg Legion: Agitator, Radical, Vox Engine',
+				'Cyborg Hound: unfinished, no sounds yet.',
 				'Jet Brigade and Incineration Corps: spawn eggs only for now.',
 			] },
 			{ title: 'Added', items: [
@@ -171,6 +172,7 @@ const SITE = {
 				'Burning Heavy',
 				'Block damage setting (Options > Hellminers...)',
 				'Hellminers settings (Options > Hellminers...)',
+				'Bot Drops',
 				'"Bot Drop Detected" and "Bug Breach Detected" alerts',
 				'Hellpod braking thrusters',
 				'Helldivers 2 reticle when tap-aiming in third person',
@@ -314,8 +316,6 @@ const SITE = {
 				'AR-23 Liberator and P-2 Peacemaker: first-person animations (off by default, Options > Hellminers...)',
 				'Super Destroyer',
 				'Missions and galaxy map',
-				'Cyborg Hound',
-				'Bot Drops',
 				'Warrior and Scavenger: new Minecraft-style models (off by default, Options > Hellminers...)',
 			] },
 			{ title: 'Fixes', items: [
