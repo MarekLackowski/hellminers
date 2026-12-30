@@ -346,15 +346,6 @@ details.note > summary h3 { flex: 1; min-width: 0; }
 .steps p b { color: var(--text); }
 .steps code { color: var(--text); font-size: 14px; overflow-wrap: anywhere; }
 
-.cards small:not(:empty) { display: block; margin: -2px 0 6px; font: 600 13px Barlow, sans-serif; color: var(--yellow); }
-.key { margin: 28px 0 -16px; font-size: 14px; color: var(--dim); }
-.key:empty { display: none; }
-.key i, .soon::after { display: inline-block; padding: 0 5px; background: var(--yellow); color: #111; font: 400 11px/16px Anton, sans-serif; letter-spacing: .03em; }
-.key i { margin-right: 6px; }
-.soon { position: relative; }
-.soon::after { content: attr(data-v); position: absolute; right: 0; top: 0; z-index: 1; pointer-events: none; }
-.bugs .soon::after { right: 0; top: auto; bottom: 0; font-size: 13px; line-height: 20px; padding: 0 7px; }
-.wall .soon::after { font-size: 9px; line-height: 12px; padding: 0 3px; }
 .btn.more { display: none; }
 
 /* the row of videos scrolls sideways only; the play button in the corner, off the title */
@@ -372,32 +363,99 @@ details.note > summary h3 { flex: 1; min-width: 0; }
 	.cards article { display: grid; grid-template-columns: auto 1fr; column-gap: 12px; align-items: center; padding: 12px 16px; border-top-width: 1px; border-left: 4px solid var(--yellow); }
 	.cards b { font-size: 28px; }
 	.cards h3 { margin: 0; font-size: 20px; }
-	.cards small:not(:empty), .cards p { grid-column: 1 / -1; margin: 4px 0 0; }
-	.cards small:empty { display: none; }
+	.cards p { grid-column: 1 / -1; margin: 4px 0 0; }
 	.wall { grid-template-columns: repeat(8, 1fr); gap: 5px; }
 	.wall img { padding: 2px; }
-	.wall .soon::after { font-size: 8px; line-height: 10px; padding: 0 2px; }
 	.bugs:not(.all) figure:not(.top) { display: none; }
-	.bugs .soon::after { font-size: 10px; line-height: 15px; padding: 0 4px; }
 	.btn.more { display: flex; justify-content: center; min-height: 48px; margin-top: 10px; background: none; font-size: 18px; }
 }
 
-/* the release countdown: over the hero reel beside the logo, in the text column on narrower screens (Marek, 2026-12-25) */
-.countdown { margin: 4px 0 24px; }
-.countdown p { margin: 0; font-family: Anton, Impact, sans-serif; letter-spacing: .02em; text-transform: uppercase; }
-.cd-title { font-size: 22px; line-height: 1.15; }
-.cd-nums { display: flex; gap: clamp(18px, 3vw, 34px); margin: 8px 0 10px; font-family: Anton, Impact, sans-serif; text-transform: uppercase; }
-.cd-nums[hidden] { display: none; }
-.cd-nums b { display: block; font-size: clamp(50px, 6vw, 76px); line-height: 1; font-weight: 400; color: var(--yellow); white-space: nowrap; }
-.cd-nums i { display: inline-block; width: .5em; font-style: normal; text-align: center; } /* one width for every digit, or the row shakes each second */
-.cd-nums span { font-size: 16px; }
-.cd-also { display: flex; align-items: center; gap: 8px; font-size: 17px; line-height: 1.2; }
-.cd-also svg { width: 24px; height: 24px; fill: #f16436; }
+/* --- 0.4.0, the Automatons' version (2026-12-31): red beside the yellow, the release mark, what's new, two ways to install --- */
+:root { --red: #ff3b2a; }
+.release { margin: 4px 0 22px; font-family: Anton, Impact, sans-serif; text-transform: uppercase; line-height: 1; letter-spacing: .02em; }
+.release span { font-size: 22px; }
+.release b { font-size: 44px; font-weight: 400; color: var(--yellow); margin: 0 6px; }
+/* the buttons stand right under the lead on a computer too, all four in one row: the download is on the first screen of a laptop */
+@media (min-width: 821px) {
+	.hero-text { display: flex; flex-direction: column; }
+	.hero-text .buttons { order: 3; margin: 0 0 22px; }
+	.hero-text .status { order: 4; }
+	.hero-text .when { order: 5; }
+	.hero .btn { padding-left: 18px; padding-right: 18px; }
+	.hero .btn small { white-space: nowrap; }
+	.hero .btn:not(.yellow):not(:hover) { background: rgba(14, 15, 16, .78); }
+}
+@media (min-width: 821px) and (max-height: 820px) {
+	header.hero { padding-top: 32px; }
+	.logo { width: 190px; }
+}
+@media (min-width: 1100px) { .hero .buttons { flex-wrap: nowrap; } }
+.cf .ico { fill: #f16436; }
+.cf:hover .ico { fill: #111; }
 @media (min-width: 1100px) {
-	.countdown { position: absolute; right: 24px; top: 96px; margin: 0; text-align: center; text-shadow: 0 0 3px #000, 0 2px 18px #000; }
-	.cd-title { font-size: 26px; }
-	.cd-nums { justify-content: center; gap: 30px; margin: 12px 0 14px; }
-	.cd-nums b { font-size: 92px; }
-	.cd-also { justify-content: center; font-size: 20px; }
-	.cd-also svg { width: 30px; height: 30px; }
+	/* the reel is bright on the right: the mark stands there, as the countdown did */
+	header.hero .release { position: absolute; right: 24px; top: 84px; margin: 0; text-align: center; text-shadow: 0 0 3px #000, 0 2px 22px #000; }
+	header.hero .release span, header.hero .release b { display: block; margin: 0; }
+	header.hero .release span { font-size: 34px; }
+	header.hero .release b { font-size: 150px; line-height: 1.05; }
+}
+
+.fresh { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.fresh article { position: relative; min-width: 0; overflow: hidden; background: var(--panel); border: 1px solid var(--line); border-top: 4px solid var(--red); }
+.fresh img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.fresh article > div { padding: 16px 20px 20px; }
+.fresh h3 { margin: 0 0 6px; font-size: 24px; line-height: 1.15; color: var(--yellow); }
+.fresh p { margin: 0; color: var(--dim); font-size: 16px; }
+.fresh .big { grid-column: 1 / -1; }
+.fresh .big h3 { font-size: clamp(28px, 4vw, 46px); }
+.fresh .big p { max-width: 720px; color: var(--text); font-size: 17px; }
+.more-notes { margin: 18px 0 0; }
+@media (min-width: 821px) {
+	.fresh .big img { aspect-ratio: 21 / 9; }
+	.fresh .big > div { position: absolute; left: 0; right: 0; bottom: 0; padding: 90px 28px 24px; background: linear-gradient(transparent, rgba(8, 8, 9, .92) 62%); }
+}
+.cards .bot { border-top-color: var(--red); }
+h2.bot span { color: var(--red); }
+
+.ways { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.way { display: flex; flex-direction: column; min-width: 0; padding: 22px; background: var(--panel); border: 1px solid var(--line); border-top: 4px solid var(--yellow); }
+.way h3 { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 26px; }
+.way h3 i { padding: 1px 8px; background: var(--yellow); color: #111; font-size: 13px; font-style: normal; }
+.way ol { margin: 12px 0 20px; padding-left: 22px; color: var(--dim); }
+.way li { margin-bottom: 6px; }
+.way li::marker { color: var(--yellow); font-weight: 600; }
+.way b, .way code { color: var(--text); }
+.way code { font-size: 14px; overflow-wrap: anywhere; }
+.way .btn { margin-top: auto; align-self: flex-start; }
+.drop { margin: 40px 0 16px; font-size: 28px; }
+
+/* a big version's notes: every section folds by itself, with its number of lines */
+.part { border-top: 1px solid var(--line); }
+.part:first-of-type { margin-top: 12px; }
+.part > summary { display: flex; align-items: center; gap: 10px; min-height: 48px; cursor: pointer; list-style: none; font: 400 17px Anton, sans-serif; text-transform: uppercase; letter-spacing: .04em; color: var(--yellow); }
+.part > summary::-webkit-details-marker { display: none; }
+.part > summary b { padding: 0 8px; background: var(--line); color: var(--text); font: 600 13px/22px Barlow, sans-serif; letter-spacing: 0; }
+.part > summary::after { content: '+'; margin-left: auto; font-size: 22px; }
+.part[open] > summary::after { content: '\2212'; }
+.part > summary:focus-visible { outline: 2px solid var(--yellow); outline-offset: 2px; }
+.note .part ul { margin: 0 0 18px; }
+@media (min-width: 821px) { .note .part ul { columns: 2; column-gap: 44px; } .part li { break-inside: avoid; } }
+
+@media (max-width: 820px) {
+	.release { margin: 0 0 14px; }
+	.release span { font-size: 18px; }
+	.release b { font-size: 34px; }
+	/* four buttons two by two, so YouTube and TikTok stay on the first screen */
+	.hero .buttons { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+	.hero .btn { padding: 8px 10px; gap: 9px; font-size: 19px; }
+	.hero .btn small { font-size: 10px; letter-spacing: 0; }
+	.hero .ico { width: 22px; height: 22px; }
+	.fresh { grid-template-columns: 1fr; gap: 12px; }
+	.fresh article > div { padding: 12px 16px 16px; }
+	.fresh h3 { font-size: 21px; }
+	.fresh .big p { font-size: 16px; }
+	.ways { grid-template-columns: 1fr; gap: 12px; }
+	.way { padding: 16px; }
+	.way .btn { align-self: stretch; }
+	.cards .bot { border-top-color: var(--line); border-left-color: var(--red); }
 }

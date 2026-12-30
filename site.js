@@ -1,26 +1,18 @@
 // Everything Marek edits lives in SITE: the version, the patch notes, the links and the videos.
 // Leave a link as '' and its button shows "coming soon" instead.
 const SITE = {
-	version: '0.3.0',
+	version: '0.4.0',
 	stage: 'Beta',
-	minecraft: 'Java Edition 26.2 (Fabric)',
+	minecraft: 'Java Edition 26.2 and 26.3 (Fabric)',
 	links: {
 		youtube: 'https://www.youtube.com/@GoDu_v2',
 		tiktok: 'https://www.tiktok.com/@godu_clips',
 		kofi: 'https://ko-fi.com/mareklackowski',
 		patreon: 'https://www.patreon.com/cw/GoDuuu',
 		patreonJoin: 'https://www.patreon.com/cw/GoDuuu/membership', // the backers list's "Join them" link
-		beta: 'https://www.patreon.com/posts/hellminers-beta-172140879', // the free beta post
-	},
-	// on the page but not in the download yet: each gets a small tag with this version, gone by itself once `version` reaches it
-	next: {
-		version: '0.4.0',
-		release: '2026-12-31T17:30:00+01:00', // the countdown's zero, Polish time
-		stratagems: ['recoilless_rifle', 'cremator', 'autocannon', 'maxigun', 'apex', 'quasar_cannon', 'stone_burner', 'solo_silo', 'breaching_hammer', 'defoliation_tool', 'epoch'],
-		enemies: ['hulk_bruiser', 'hulk_scorcher', 'hulk_obliterator', 'jet_trooper', 'jet_mg_raider', 'jet_commissar', 'jet_devastator', 'jet_hulk_bruiser', 'jet_hulk_scorcher',
-			'pyro_trooper', 'incendiary_rocket_raider', 'conflagration_devastator', 'incendiary_mg_devastator', 'hulk_firebomber', 'scout_strider', 'reinforced_scout_strider',
-			'war_strider', 'radical', 'agitator', 'vox_engine', 'annihilator_tank', 'shredder_tank', 'barrager_tank', 'factory_strider', 'cyborg_hound'],
-		models: ['scavenger', 'warrior', 'trooper', 'marauder', 'mg_raider', 'rocket_raider', 'commissar', 'brawler', 'devastator', 'heavy_devastator', 'rocket_devastator', 'berserker'],   // already in the download, shown here with the new model
+		// TODO 31 Dec: the free 0.4.0 post's own address; until then Marek's Patreon page, where that post is on top
+		beta: 'https://www.patreon.com/cw/GoDuuu',
+		curseforge: 'https://www.curseforge.com/minecraft/mc-mods/hellminers',
 	},
 	// Patreon supporters, added by hand: { name, tier, avatar? (media/patrons/, 64 px) } with tier cadet / helldiver / veteran / super_citizen; each name
 	// gets its rank icon (media/ranks/<tier>.svg), Super Citizens first and in yellow
@@ -37,6 +29,7 @@ const SITE = {
 	],
 	// newest first; each video is media/videos/<id>.mp4 with <id>.jpg as its poster
 	videos: [
+		{ id: 'release040', title: '0.4.0 is out' },
 		{ id: 'ep67', title: 'Every Guard Dog' },
 		{ id: 'ep66', title: 'The Bug Breach' },
 		{ id: 'ep65', title: 'Homing weapons' },
@@ -108,8 +101,7 @@ const SITE = {
 	// newest first. Written the way games and mods write them (see README): sections, one short line per change,
 	// 'Name: what changed', numbers as 'from X to Y', fixes as 'Fixed ...'. No selling, no explaining.
 	patchNotes: [
-		// draft: true: the version being built, collected as we go and not shown; node release.js publishes it.
-		{ draft: true, date: '', title: 'Version 0.4.0', sections: [
+		{ date: '2026-12-31', title: 'Version 0.4.0', sections: [
 			{ title: 'New stratagems', items: [
 				'M-105 Stalwart',
 				'APW-1 Anti-Materiel Rifle',
@@ -140,197 +132,205 @@ const SITE = {
 				'B/MD C4 Pack',
 				'MS-11 Solo Silo',
 				'BOM-30 Stone Burner',
-				'Every support weapon and its backpack has a hand-built Minecraft-style model, laid part by part over the model from the game.',
-				'Support weapon backpacks show the ammunition left in them, as in the game.',
 			] },
-			{ title: 'New enemies', items: [
-				'Hulk Bruiser: a walking fortress with a fusion autocannon and a rocket launcher.',
-				'Hulk Scorcher: a Hulk that sprints at you with a flamethrower and a rotary saw.',
-				'Hulk Obliterator: a Hulk with two rocket launchers.',
-				'War Strider: a heavy two-legged walker with two Fusion Culverins, grenade pods that lob salvos over cover, and a crushing stomp. Its eyes and heatsink are its weak spots.',
-				'Enemies of every faction walk straight at their target instead of zigzagging from block to block.',
-				'Cyborg Legion: the Agitator, who commands nearby bots (yellow eyes, faster) and stuns them when it falls, and the Radical, who throws smoke and sprints in to fight hand to hand, twists the dial on its mechanical heart when badly hurt and sometimes dies with its fist raised.',
-				'The Vox Engine: the Cyborg Legion\'s tracked siege machine. Its head turns with two plasma cannons, its flank miniguns take anyone circling it, a siren sounds before each Icarus barrage of guided missiles onto spots that light up first, and its loudspeakers blare propaganda without pause. Shoot off its vents and a grenade through the open hatch finishes it; destroy both cannons and it goes up, throwing its sarcophagus.',
-				'Automaton tanks rebuilt as real machines: new Annihilator, Shredder and Barrager models with sloped armour plates, moving treads and turning wheels, engine, track and turret sounds taken from the game that rise with their speed. Climb onto one and ride it; stand in its tracks and they grind you down.',
-				'Tanks are solid as their models: walk up the glacis, vault onto the nose, stand on the turret. The Barrager’s lobbed rockets land round their target, and its raised launcher can be shot.',
-				'Tank hit zones checked against the game models: the Barrager is only weak at the front and back of its launcher, and tanks keep firing their main gun at a Helldiver in a crater, backing off until it bears. Burst lengths, pauses and reloads now match the wiki to the tick.',
-				'Enemies press in instead of keeping their distance, and the big ones always have an answer for a Helldiver at their feet: tanks and the Vox Engine back off until their guns bear, Striders and Hulks stomp, the Factory Strider walks right over you.',
-				'Automatons aim truer: standing still gets you killed, keeping on the move and returning fire (rounds passing close throw their aim off) keeps you alive.',
-				'The SH-32 shield now also stops the knock-down from rounds and blasts it catches, and being knocked flat is shorter and cannot be chained.',
-				'Hulks are hand-built Minecraft-style models with a glowing red eye and a glowing heatsink on the back. Their torso turns separately from their legs, slowly enough that you can circle round to the heatsink on their back. The Scorcher sweeps its flamethrower in an arc instead of following you.',
-				'Enemies now see in a cone in front of them. Stay out of sight, crouch or go prone and they will not notice you; sprinting, jumping and walking are heard, and they keep hunting you for a while after losing sight of you.',
-				'Destroying one leg of a Hulk cripples it: the foot comes off and it limps on, still firing. Destroying both legs kills it.',
-				'Every Automaton has a new hand-built Minecraft-style model with glowing red eyes.',
-				'Scout Strider: a fast walker with a heavy fusion repeater and a Trooper pilot. Shoot the pilot from behind, or the waist to throw him out.',
-				'Reinforced Scout Strider: an armoured cabin and four heavy rockets on its sides. Hit a rocket and the whole walker blows up.',
-				'Annihilator Tank: a turret cannon that flashes red two seconds before it fires, a co-axial gun and a hull machine gun. Hit the heatsink on the back of the turret or the engine at the rear.',
-				'Shredder Tank: four linked heavy fusion guns that fire in short precise bursts or sweep the area.',
-				'Barrager Tank: 18 rocket tubes, firing three-rocket volleys straight at you up close and as artillery from afar.',
-				'Destroying a tank track stops it in place; a knocked-out tank cooks off in a huge explosion.',
-				'Enemies now turn and accelerate with weight: big ones like Chargers, Hulks, Bile Titans and tanks turn slowly and can be outmanoeuvred.',
-				'Diving puts out fire on your Helldiver.',
-				'New: the Factory Strider. A walking Automaton factory with a 360-degree cannon turret, twin gatlings under its head, armour plates that can be shot off to expose weak spots, and four Devastators dropped from its belly every 50 to 55 seconds. It roars when it spots you and screams before it blows, with its own sounds from the game.',
-				'Enemies turn at their Helldivers 2 turn rates and step round on the spot with the turning animations from the game; tanks slow down while they turn.',
-				'Tanks are solid: you cannot walk into their hull.',
-				'Enemies warn each other: one that spots you tells its nearby allies where you are, and they come looking.',
-				'Troopers, MG Raiders, Rocket Raiders, Commissars, Devastators and Hulk Bruisers fire with their own weapon sounds from the game.',
-				'Troopers talk: idle and combat chatter, a search call when they come looking, death cries and footsteps, all from the game.',
-				'Jump-pack Automatons land close to you, each in a different spot, instead of all flying straight at you.',
-				'Devastators and Hulks have their voices from the game: idle and combat chatter, and for Devastators a call when they spot you, pained grunts and a death cry.',
-				'Every Automaton gun now fires with its own sound from the game: Hulk autocannons and rockets, the Heavy Devastator’s machine gun, the Rocket Devastator’s pods, the Annihilator’s cannon and machine guns, the Shredder, the Barrager and the Scout Strider, with the tail as each burst ends.',
-				'Automatons keep talking while you shoot them, and Hulks and Devastators can be heard from further away.',
-				'Tank guns obey their barrels like the Factory Strider’s: they cannot dip into their own hull, and they fire only when the barrel can actually be laid on you.',
-				'The Hulk Scorcher’s flamer sounds like a flamethrower.',
-				'Bot guns play their sounds the way the game’s own sound banks are set up: every layer, its timing and how many can sound at once.',
-				'Factory Strider: the troop clamps under its belly show only while it drops troops, and its cannon turret picks its own targets, firing at anything another Automaton has spotted.',
-				'Factory Strider: it keeps walking while it drops troops, goes down with the game’s own death animation for the side it was hit from, and only then blows up in one big explosion on its wreck, which burns for a minute.',
-				'Hulks and Berserkers call out when they spot you, and Berserkers talk.',
-				'Scout Striders, tanks and the Factory Strider sound like themselves: their own steps, engines, idle hum, rockets and death blasts from the game.',
-				'Automaton animations blend in and out of shooting, reloading, blows and flinches with the game’s own blend times instead of snapping.',
-				'Berserker chainsaws rev up, idle, bite and wind down with the game’s own sounds.',
-				'Cyborg Hound: a fast four-legged Automaton that leaps at you and knocks you down.',
-				'Dropship: carries Automatons slung under its hull. Destroy an engine and it crashes onto the ground with its load.',
+			{ title: 'New enemies', count: 25, items: [   // lines hold whole brigades
+				'Hulk Bruiser',
+				'Hulk Scorcher',
+				'Hulk Obliterator',
+				'Scout Strider',
+				'Reinforced Scout Strider',
+				'War Strider',
+				'Factory Strider',
+				'Annihilator Tank',
+				'Shredder Tank',
+				'Barrager Tank',
+				'Dropship',
+				'Jet Brigade: Jet Trooper, Jet MG Raider, Jet Commissar, Jet Devastator, Jet Hulk Bruiser, Jet Hulk Scorcher',
+				'Incineration Corps: Pyro Trooper, Incendiary Rocket Raider, Conflagration Devastator, Incendiary MG Devastator, Hulk Firebomber',
+				'Cyborg Legion: Agitator, Radical, Vox Engine',
+				'Jet Brigade and Incineration Corps: spawn eggs only for now.',
 			] },
 			{ title: 'Added', items: [
-				'Jet Brigade: Jet Brigade Troopers, MG Raiders, Commissars, Devastators, Hulk Bruisers and Hulk Scorchers jet in on their jump packs, and the packs explode when destroyed (a Hulk’s Heavy Jump Pack takes the Hulk with it). They wear the brigade’s chrome-black paint and Minecraft-style jump packs. Spawn eggs and commands only for now.',
-				'Incineration Corps: Pyro Troopers with flamethrowers and fuel tanks that rupture, Incendiary Rocket Raiders, Conflagration and Incendiary MG Devastators behind their shields, and the Hulk Firebomber lobbing white phosphorus. Everything they fire sets you alight. Spawn eggs and commands only for now.',
-				'Every enemy now has its own spawn egg.',
-				'Enemies no longer flash red when hit, and bots take fire damage as in the game (troopers half, Devastators more, Hulks most, tanks none).',
 				'Ragdoll',
 				'Prone',
 				'Dive (C)',
 				'Over-the-shoulder third-person camera',
 				'Switch Camera Side key (H)',
-				'Super Destroyer: your own ship',
-				'Galaxy map on the Super Destroyer’s war table',
-				'War table hologram',
-				'Super Destroyers in the mission sky, one for each Helldiver',
 				'Weapon wheel (hold Reload)',
-				'Aim toggle: tap Aim to look down the sights in first person',
+				'Aim toggle',
+				'Salute (Z)',
 				'Muzzle flash, tracers and bullet holes',
-				'Third-person reload animations for each weapon type',
+				'Third-person reload animations',
 				'Prone crawl animation',
 				'Dive animation',
 				'Weapon backpacks shown on the back',
-				'Spent expendable weapons are thrown away and fall with real weight: a heavy tube that drops, scrapes and lies flat',
-				'Bot Drops: an alerted light Automaton can fire a red flare and call in Dropships. Kill it before the flare goes up to stop the drop.',
-				'“Bot Drop Detected” and “Bug Breach Detected” alerts at the top of the screen',
-				'Tooltips for every weapon and backpack: icon, description, damage, armor penetration, ammunition, reload and stratagem code',
-				'Fire panic: enemies in the stream of a flamethrower or the 40-K Meltagun are slowed by 50% and move and attack at random. Hulks, Striders and tanks are immune.',
-				'Burning Heavy: napalm now burns for 200 damage per second for 1 second, on top of normal fire.',
-				'Block damage setting: the game rule hellminers:block_damage and a button in Options',
+				'Spent expendable weapons are thrown away',
+				'Spawn eggs for every enemy',
+				'Tooltips for every Hellminers item',
+				'Fire panic',
+				'Burning Heavy',
+				'Block damage setting (Options > Hellminers...)',
+				'Hellminers settings (Options > Hellminers...)',
+				'"Bot Drop Detected" and "Bug Breach Detected" alerts',
+				'Hellpod braking thrusters',
+				'Helldivers 2 reticle when tap-aiming in third person',
+				'Stratagem icon on Stratagem Code canisters',
 				'Battle cries',
-				'Minecraft 26.3 version.',
-				'Soundtrack as a separate resource pack for the CurseForge version. Without it, Minecraft’s own music plays.',
+				'Minecraft 26.3 version',
+				'Soundtrack as a separate resource pack for the CurseForge version',
 			] },
 			{ title: 'Changes', items: [
-				'Every sentry and emplacement has a new hand-built Minecraft-style model, with sounds and behaviour reworked to match Helldivers 2.',
-				'HMG Emplacement, Anti-Tank Emplacement and Grenadier Battlement: the gunner now stands or sits at the gun, with the Helldivers 2 crosshair, hit markers and armour. The Anti-Tank Emplacement has a scope on right click.',
-				'The Grenadier Battlement’s plates unfold one by one and stop when they meet terrain.',
-				'Sentries and emplacements can be destroyed by friendly fire.',
-				'The GR-8 Recoilless Rifle now uses its sounds from the game, for both firing and reloading.',
-				'Explosions, Chargers, Stalkers, Pouncers, Brood Commanders, Bile Titans, Impalers and Devastator punches now ragdoll Helldivers.',
-				'Explosions now throw ragdolled Helldivers away from the blast.',
-				'Helldivers now ragdoll on death.',
-				'Helldivers now end up prone after a ragdoll.',
-				'Prone: recoil reduced to 40%.',
-				'Prone, diving or ragdolled: explosion damage in the outer radius reduced by 90%.',
-				'Devastators now stomp on prone Helldivers.',
-				'Automatons now lose their aim when hit, including by rounds that bounce off their armour.',
-				'Third person: weapons, throws and stratagems now aim at the crosshair.',
-				'Dead Helldivers now stay for 5 seconds.',
-				'The Mission Terminal now takes you up to your Super Destroyer.',
-				'Mission maps are no longer flat or over the sea, and always have at least 3 objectives.',
-				'You can now dive in the middle of a jump.',
-				'Prone: double-tap forward to get up and sprint.',
+				'Every Automaton: new Minecraft-style model with glowing red eyes.',
+				'Hulks: new Minecraft-style model. Torso now turns separately from the legs.',
+				'Every sentry and emplacement: new Minecraft-style model, sounds and behaviour.',
+				'Every support weapon and backpack: new Minecraft-style model.',
+				'Guard Dogs: new models, take-off and docking animations.',
+				'Hellbomb, FX-12 Shield Generator Relay, Eagle, 500kg bomb, airstrike bombs, 110mm rockets, GL-21 rounds and Hellpod launchers: new models.',
+				'Hellpods: new model. The hatch now opens fully and blows off on landing.',
+				'Hellpods: falling, landing and hatch sounds from the game.',
+				'Hellpods: landing now throws up a low sheet of dust.',
 				'All weapons: new models.',
-				'Weapons: firing modes and rate of fire are now changed on the weapon wheel. The fire rate key (B) was removed.',
-				'Weapons: a reload now completes at its end and is cancelled if you switch weapons.',
+				'Weapons and backpacks: new inventory and HUD icons.',
+				'Weapon wheel: new look.',
+				'Support weapon backpacks now show the ammunition left.',
+				'Support weapons now use their sounds from the game.',
+				'Automatons now use their weapon sounds, voices and death sounds from the game.',
+				'Scout Striders, tanks and the Factory Strider now use their sounds from the game.',
+				'Berserker chainsaws now use their sounds from the game.',
+				'Hulks and Devastators can now be heard from further away.',
+				'Hulk Scorcher: flamer now sounds like a flamethrower.',
+				'Automaton animations now blend as in the game.',
+				'Troopers: new stagger, duck, idle, stun and death animations.',
+				'Rocket Raiders now shoulder their launcher before firing.',
+				'Enemies now see in a cone in front of them. Crouching and prone make you harder to spot.',
+				'Enemies now warn nearby allies when they spot you.',
+				'Enemies now walk straight at their target.',
+				'Enemies now turn and accelerate at their Helldivers 2 rates. Big enemies turn slowly.',
+				'Enemies now press in instead of keeping their distance.',
+				'Automatons now aim better at a standing target. Close rounds throw their aim off.',
+				'Automatons now lose their aim when hit, including by ricochets.',
+				'Automatons now attack sentries, emplacements and the Shield Generator Relay.',
+				'Jump-pack Automatons now land in different spots near you.',
+				'Enemies no longer flash red when hit.',
+				'Bots: fire damage now depends on their size. Tanks take none.',
+				'Hulks: destroying one leg cripples them. Destroying both legs kills them.',
+				'Hulks: destroying the heatsink no longer kills them at once. They die within 13 s.',
+				'Hulks: new death. The reactor explodes after 2.5 s.',
+				'Hulks and Devastators now fall like heavy machines.',
+				'Tanks: destroying a track stops them. A destroyed tank explodes.',
+				'Tanks: you can now stand on them and no longer walk into them.',
+				'Tank guns can no longer aim into their own hull.',
+				'Big enemies now have an attack for a Helldiver at their feet.',
+				'Barrager Tank: rockets now land around the target.',
+				'Factory Strider: troop clamps now show only while dropping troops. It keeps walking while it drops.',
+				'Factory Strider: the cannon turret now picks its own targets.',
+				'Factory Strider: new death animation from the game.',
+				'Explosions, Chargers, Stalkers, Pouncers, Brood Commanders, Bile Titans, Impalers and Devastators now ragdoll Helldivers.',
+				'Explosions now throw ragdolled Helldivers away from the blast.',
+				'Helldivers now ragdoll on death and end up prone after a ragdoll.',
+				'Dead Helldivers now stay for 5 s.',
+				'Helldivers are no longer knocked back by ordinary hits.',
+				'Being hit no longer tilts the screen.',
+				'Knock-downs are now shorter and cannot be chained.',
+				'SH-32 Shield Generator Pack now stops knock-downs.',
+				'Devastators now stomp on prone Helldivers.',
+				'Prone: recoil reduced to 40%.',
+				'Prone, diving or ragdolled: outer explosion damage reduced by 90%.',
+				'Prone: double-tap forward to get up and sprint.',
+				'You can now dive in the middle of a jump.',
+				'Diving now puts out fire.',
+				'Third person: weapons, throws and stratagems now aim at the crosshair.',
+				'Third person: aiming down sights now eases in.',
+				'Third-person camera: a close wall no longer turns the Helldiver.',
+				'Weapons: fire mode and rate of fire are now set on the weapon wheel. The fire rate key (B) was removed.',
+				'Weapons: a reload now completes at its end. Switching weapons cancels it.',
 				'Weapons: long weapons are now carried across the chest while sprinting.',
-				'Weapons: drawing a weapon is now animated.',
+				'Weapons: drawing is now animated.',
 				'MG-43 Machine Gun: the Helldiver now kneels to reload.',
+				'AR-23 Liberator: an empty reload now racks the bolt.',
 				'Launchers, flamethrowers, M-1000 Maxigun, GL-28 Belt-Fed Grenade Launcher, 40-K Meltagun and S-11 Speargun: new holding poses.',
-				'FLAM-40 Flamethrower and B/FLAM-80 Cremator: holding fire now lights the pilot light first (0.7 s). It stays lit for 12 s.',
+				'Flamethrowers and the M-1000 Maxigun now stay pointed at your aim while strafing.',
+				'FLAM-40 Flamethrower and B/FLAM-80 Cremator: now light the pilot light first (0.7 s). It stays lit for 12 s.',
 				'Flamethrowers, A/FLAM-40 Flame Sentry and AX/FLAM-75 Guard Dog: new flame.',
 				'Flamethrowers now set more ground on fire.',
 				'40-K Meltagun: new beam and charge effects.',
-				'Rockets, grenades, cannon shells, energy bolts and harpoons now leave trails in flight.',
-				'Rockets and missiles: new explosion.',
+				'LAS-99 Quasar Cannon: new charge-up effect and shot.',
 				'LAS-99 Quasar Cannon and PLAS-45 Epoch: new impact effects.',
 				'EAT-411 Leveller and MS-11 Solo Silo: new explosion.',
 				'RS-422 Railgun and LAS-44 Nova: hits no longer look like explosions.',
-				'S-11 Speargun: the gas cloud is now small and grows slowly.',
-				'Weapon wheel: new look.',
-				'Third-person camera: walking up to a wall no longer turns the Helldiver.',
+				'RS-422 Railgun: charging now slows you down.',
+				'S-11 Speargun: the gas cloud now starts small and grows.',
 				'FAF-14 Spear and StA-X3 W.A.S.P. Launcher: new lock-on reticle.',
-				'Flamethrowers and the M-1000 Maxigun: the weapon now stays pointed where you aim while walking sideways.',
-				'Weapon pods: the rack now has two sides. You take the weapon from the side you click.',
-				'Orbital Laser: new beam. It now comes down from the sky and goes back up at the end.',
-				'Orbital Laser: now explodes where it lands, and throws up sparks, debris and smoke.',
-				'Orbital Laser: now leaves a strip of burning ground.',
-				'Orbital Laser: now lights up the ground around it.',
-				'Orbital Laser: now goes for the toughest enemy nearby.',
-				'Orbital Laser: armour now applies (Anti-Tank II).',
-				'LIFT-850 Jump Pack and LIFT-860 Hover Pack: flames and smoke from the nozzles.',
-				'Sentries: the lock-on delay now applies only to the first target, not to every change of target.',
-				'Automatons now attack sentries, emplacements and the Shield Generator Relay, also when they are closer than their current target.',
-				'FX-12 Shield Generator Relay: can no longer be pushed by enemies.',
-				'Super Destroyer: nothing can be broken, placed or fired on board.',
-				'Super Destroyer: you can no longer fall off the decks.',
-				'StA-X3 W.A.S.P. Launcher: missiles are slower, fan out from the pod and curve onto the target, with thinner trails.',
-				'Hit markers now show for rockets, grenades, harpoons, C4 and explosions from your own weapons.',
-				'Explosions can now be seen from far away.',
-				'Terminids and Automatons now always use their full model, at any distance.',
-				'Third-person camera: the Helldiver turns less towards a close wall.',
-				'Guard Dogs: new models for all five drones and their backpacks, new take-off and docking animations.',
-				'AX/AR-23 Guard Dog and AX/LAS-5 Rover: now use their sounds from the game.',
-				'B-1 Supply Pack, B-100 Portable Hellbomb, SH-32 Shield Generator Pack, SH-20 Ballistic Shield, SH-51 Directional Shield, LIFT-850 Jump Pack, LIFT-860 Hover Pack and LIFT-182 Warp Pack: new models.',
-				'SH-20 Ballistic Shield: you can now see through its window in first person.',
-				'Weapons and backpacks: new inventory and HUD icons, all in one style.',
-				'Hellpods: new models. The hatch now opens all the way and the pod sits in a hole in the ground.',
-				'Support weapons now fire and reload with their sounds from the game.',
-				'Machine Gun and Gatling Sentries: range increased to 75 m. Autocannon and Rocket Sentries: increased to 100 m.',
-				'Flame Sentry: range increased to 35 m. Laser Sentry: increased to 50 m. Tesla Tower: increased to 20 m.',
-				'Tesla Tower: charges for 1.5 s before it strikes. Crouch or lie down to stay out of its sight.',
+				'StA-X3 W.A.S.P. Launcher: missiles are slower and curve onto the target.',
+				'GR-8 Recoilless Rifle: now uses its sounds from the game.',
+				'BOM-30 Stone Burner: now carried on the shoulder.',
+				'Rockets, grenades, shells, energy bolts and harpoons now leave trails.',
+				'Rockets and missiles: new explosion.',
+				'Automaton rockets: new trail.',
 				'Mortar Sentries: shells now have models and trails.',
-				'Fire: an enemy now has to take enough of it before it starts burning. Bigger enemies take longer to ignite.',
+				'Large enemies: new fire effect.',
+				'Fire: enemies now have to take enough before they ignite. Bigger enemies take longer.',
 				'Fire no longer damages tanks.',
 				'B/FLAM-80 Cremator: sets enemies on fire faster.',
-				'Napalm: enemies and Helldivers caught in the blast now burn for 3 s instead of 8 s.',
+				'Napalm: burn time reduced from 8 s to 3 s.',
 				'Gas: confused enemies now attack whoever is close, including each other.',
-				'Large enemies: new fire effect.',
-				'Helldivers are no longer knocked back by ordinary hits. You can run and dive while under fire.',
-				'Being hit no longer tilts the screen.',
+				'Resupply now refills spare magazines only.',
+				'Weapon pods: the rack now has two sides. You take the weapon from the side you click.',
+				'Orbital Laser: new beam. It now comes down from the sky and goes back up.',
+				'Orbital Laser: now explodes where it lands, lights up the ground and leaves burning ground.',
+				'Orbital Laser: now targets the toughest enemy nearby.',
+				'Orbital Laser: armour now applies (Anti-Tank II).',
+				'LIFT-850 Jump Pack and LIFT-860 Hover Pack: flames and smoke from the nozzles.',
+				'SH-20 Ballistic Shield: you can now see through its window in first person.',
+				'Sentries: lock-on delay now applies to the first target only.',
+				'Machine Gun and Gatling Sentries: range increased to 75 m.',
+				'Autocannon and Rocket Sentries: range increased to 100 m.',
+				'Flame Sentry: range increased to 35 m.',
+				'Laser Sentry: range increased to 50 m.',
+				'Tesla Tower: range increased to 20 m. Now charges for 1.5 s. Crouching or prone keeps you out of its sight.',
+				'HMG, Anti-Tank and Grenadier emplacements: new gunner pose, crosshair, hit markers and armour.',
+				'E/AT-12 Anti-Tank Emplacement: right click now opens a scope.',
+				'E/GL-21 Grenadier Battlement: plates now unfold one by one and stop at terrain.',
+				'Sentries and emplacements can now be destroyed by friendly fire.',
+				'FX-12 Shield Generator Relay: can no longer be pushed.',
+				'Hit markers now show for your rockets, grenades, harpoons, C4 and explosions.',
+				'Explosions can now be seen from far away.',
+				'Terminids and Automatons now always use their full model.',
+				'Warrior, Bile Warrior and Alpha Warrior: new crawling stab, stunned, spotting, sniffing, feeding and taunt animations.',
+				'Terminid animations now blend smoothly.',
 				'Stratagem Caller: using it in hand now puts it in its slot.',
-				'Hulks: new death. They scream and burn for 2.5 s, then the reactor explodes.',
-				'Hulks: destroying the heatsink no longer kills them at once. They limp on for up to 13 s before they die, with a burning hole where the heatsink was.',
-				'Heavy Automatons fall like heavy machines: Hulks sink to their knees and stay upright, and Devastators and Striders no longer go limp.',
-				'Troopers, Devastators, Berserkers, Scout Striders and Hulks: new death sounds from the game.',
-				'Troopers: new animations for staggering, ducking from close shots, standing idle, stuns and death.',
-				'Rocket Raiders now shoulder their launcher before firing.',
-				'Automaton rockets: new trail.',
+				'Kills by a crashing Dropship or an exploding Automaton now count for whoever caused them.',
 				'LIFT-182 Warp Pack: the warp now blasts whatever stands where you come out, and the pack lets off steam while it cools.',
 				'Continuous fire sounds now loop seamlessly: M-1000 Maxigun, B/FLAM-80 Cremator, FLAM-40 Flamethrower, TX-41 Sterilizer, LAS-98 Laser Cannon, the sentries and the Guard Dogs.',
 			] },
+			{ title: 'Balance (Helldivers 2 patch 1.008.000)', items: [
+				'Vox Engine: cannon damage set to 60. Icarus missiles: 180 damage in 5 m.',
+				'EAT-700 Expendable Napalm: cooldown set to 100 s.',
+				'CQC-9 Defoliation Tool: durable damage set to 325.',
+				'CQC-20 Breaching Hammer: inner blast radius set to 1.5 m.',
+				'Gas now slows enemies only.',
+			] },
 			{ title: 'Experimental', items: [
-				'New first-person animations for the AR-23 Liberator and the P-2 Peacemaker. Off by default: Options > Hellminers... > Experimental Features.',
-				'Warrior and Scavenger: new Minecraft-style models. Off by default: Options > Hellminers... > Experimental Features.',
+				'AR-23 Liberator and P-2 Peacemaker: first-person animations (off by default, Options > Hellminers...)',
+				'Super Destroyer',
+				'Missions and galaxy map',
+				'Cyborg Hound',
+				'Bot Drops',
+				'Warrior and Scavenger: new Minecraft-style models (off by default, Options > Hellminers...)',
 			] },
 			{ title: 'Fixes', items: [
-				'Fixed shots landing on the very edge of an enemy part counting on the wrong part (a rocket into a belly hit the turret instead).',
-				'Fixed the FAF-14 Spear’s missile circling its target instead of hitting it.',
+				'Fixed shots on the edge of an enemy part counting on the wrong part.',
+				'Fixed the FAF-14 Spear’s missile circling its target.',
 				'Fixed the StA-X3 W.A.S.P. Launcher’s Artillery mode not hitting anything.',
 				'Fixed weapons taken from a pod starting to aim right away.',
 				'Fixed getting stuck in a stratagem terminal after clicking it with a weapon in hand.',
-				'Fixed your own shots and reloads missing from Flashback replays.',
 				'Fixed flame and gas not coming from the weapon in third person.',
-				'Fixed the One True Flag on the back missing from Flashback replays.',
-				'Fixed Bug Breaches missing from Flashback replays when recorded from far away.',
-				'Fixed the Shield Generator Relay’s bubble missing from Flashback replays.',
 				'Fixed a Guard Dog drone being left behind after teleporting or changing dimension.',
 				'Fixed burning ground keeping enemies on fire forever.',
 				'Fixed Automaton and Terminid poses resetting at low frame rates.',
-				'Fixed the stratagem ball sinking out of view in first person while you hold it.',
+				'Fixed the AT-12 Anti-Tank Emplacement flipping over as it deploys.',
+				'Fixed flickering on the sides of Hellpods.',
+				'Fixed the stratagem ball sinking out of view in first person.',
 			] },
 		] },
 		{ date: '2026-10-12', title: 'Version 0.3.0', sections: [
@@ -526,7 +526,7 @@ if (!still && 'IntersectionObserver' in window) {
 	const io = new IntersectionObserver(es => es.forEach(e => {
 		if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
 	}), { rootMargin: '0px 0px -8% 0px' });
-	document.querySelectorAll('.cards article, .bugs figure, .video, .note').forEach((el, i) => {
+	document.querySelectorAll('.cards article, .fresh article, .bugs figure, .video, .note').forEach((el, i) => {
 		el.classList.add('rise');
 		el.style.transitionDelay = (i % 6) * 60 + 'ms';
 		io.observe(el);
@@ -536,7 +536,11 @@ if (!still && 'IntersectionObserver' in window) {
 $('#notes').innerHTML = SITE.patchNotes.filter(n => !n.draft).map((n, i) => `
 	<details class="note${i === 0 ? ' latest' : ''}"${i === 0 && !matchMedia('(max-width: 820px)').matches ? ' open' : ''}>
 		<summary><time>${n.date}</time><h3>${esc(n.title)}</h3>${i === 0 ? '<span class="tag">latest</span>' : ''}</summary>
-		${n.sections.map(s => `<h4>${esc(s.title)}</h4><ul>${s.items.map(t => `<li>${esc(t)}</li>`).join('')}</ul>`).join('')}
+		${n.sections.map(s => {
+			const list = `<ul>${s.items.map(t => `<li>${esc(t)}</li>`).join('')}</ul>`;
+			// a big version folds each section by itself, or it is one endless wall
+			return n.sections.length > 4 ? `<details class="part"><summary>${esc(s.title)}<b>${s.count || s.items.length}</b></summary>${list}</details>` : `<h4>${esc(s.title)}</h4>${list}`;
+		}).join('')}
 	</details>`).join('');
 
 // supporters: highest rank first, each with its rank icon; an empty list invites the first one
@@ -562,9 +566,16 @@ const GROUPS = [
 		['orbital_120mm_barrage', 'Orbital 120mm HE Barrage'], ['orbital_380mm_barrage', 'Orbital 380mm HE Barrage'], ['orbital_walking_barrage', 'Orbital Walking Barrage'],
 		['orbital_gatling_barrage', 'Orbital Gatling Barrage'], ['orbital_airburst_strike', 'Orbital Airburst Strike'], ['orbital_napalm_barrage', 'Orbital Napalm Barrage'],
 		['orbital_gas_strike', 'Orbital Gas Strike'], ['orbital_ems_strike', 'Orbital EMS Strike'], ['orbital_smoke_strike', 'Orbital Smoke Strike']]],
-	['Support weapons', [['machine_gun', 'MG-43 Machine Gun'], ['expendable_anti_tank', 'EAT-17 Expendable Anti-Tank'], ['recoilless_rifle', 'GR-8 Recoilless Rifle'],
-		['flamethrower', 'FLAM-40 Flamethrower'], ['cremator', 'B/FLAM-80 Cremator'], ['sterilizer', 'TX-41 Sterilizer'], ['autocannon', 'AC-8 Autocannon'], ['maxigun', 'M-1000 Maxigun'], ['apex', 'AMW-20 Apex'], ['arc_thrower', 'ARC-3 Arc Thrower'],
-		['laser_cannon', 'LAS-98 Laser Cannon'], ['quasar_cannon', 'LAS-99 Quasar Cannon'], ['epoch', 'PLAS-45 Epoch'], ['stone_burner', 'BOM-30 Stone Burner'], ['solo_silo', 'MS-11 Solo Silo'], ['one_true_flag', 'CQC-1 One True Flag'], ['breaching_hammer', 'CQC-20 Breaching Hammer'], ['defoliation_tool', 'CQC-9 Defoliation Tool']]],
+	['Support weapons', [
+		['machine_gun', 'MG-43 Machine Gun'], ['stalwart', 'M-105 Stalwart'], ['heavy_machine_gun', 'MG-206 Heavy Machine Gun'], ['maxigun', 'M-1000 Maxigun'], ['bullet_storm', 'MGX-42 Bullet Storm'],
+		['anti_materiel_rifle', 'APW-1 Anti-Materiel Rifle'], ['apex', 'AMW-20 Apex'], ['autocannon', 'AC-8 Autocannon'], ['railgun', 'RS-422 Railgun'], ['laser_cannon', 'LAS-98 Laser Cannon'],
+		['quasar_cannon', 'LAS-99 Quasar Cannon'], ['epoch', 'PLAS-45 Epoch'], ['nova', 'LAS-44 Nova'], ['meltagun', '40-K Meltagun'], ['arc_thrower', 'ARC-3 Arc Thrower'],
+		['flamethrower', 'FLAM-40 Flamethrower'], ['cremator', 'B/FLAM-80 Cremator'], ['sterilizer', 'TX-41 Sterilizer'], ['grenade_launcher', 'GL-21 Grenade Launcher'], ['belt_fed_grenade_launcher', 'GL-28 Belt-Fed Grenade Launcher'],
+		['de_escalator', 'GL-52 De-Escalator'], ['speargun', 'S-11 Speargun'], ['expendable_anti_tank', 'EAT-17 Expendable Anti-Tank'], ['eat_700', 'EAT-700 Expendable Napalm'], ['leveller', 'EAT-411 Leveller'],
+		['recoilless_rifle', 'GR-8 Recoilless Rifle'], ['spear', 'FAF-14 Spear'], ['airburst_rocket_launcher', 'RL-77 Airburst Rocket Launcher'], ['commando', 'MLS-4X Commando'], ['wasp_launcher', 'StA-X3 W.A.S.P. Launcher'],
+		['stone_burner', 'BOM-30 Stone Burner'], ['solo_silo', 'MS-11 Solo Silo'], ['c4_pack', 'B/MD C4 Pack'], ['defoliation_tool', 'CQC-9 Defoliation Tool'], ['breaching_hammer', 'CQC-20 Breaching Hammer'],
+		['one_true_flag', 'CQC-1 One True Flag'],
+	]],
 	['Backpacks', [['supply_pack', 'B-1 Supply Pack'], ['shield_generator_pack', 'SH-32 Shield Generator Pack'], ['ballistic_shield', 'SH-20 Ballistic Shield Backpack'],
 		['directional_shield', 'SH-51 Directional Shield'], ['jump_pack', 'LIFT-850 Jump Pack'], ['hover_pack', 'LIFT-860 Hover Pack'], ['warp_pack', 'LIFT-182 Warp Pack'],
 		['hellbomb_pack', 'B-100 Portable Hellbomb']]],
@@ -580,53 +591,22 @@ const GROUPS = [
 	['Mission', [['resupply', 'Resupply'], ['eagle_rearm', 'Eagle Rearm'], ['hellbomb', 'NUX-223 Hellbomb'], ['seaf_artillery', 'SEAF Artillery']]],
 ];
 const ICONS = GROUPS.flatMap(([, list]) => list);
-const NEXT = SITE.next && SITE.next.version !== SITE.version ? SITE.next : null;
-
-// the release countdown in the hero; at zero it says "any moment now" until the release makes `version` the new one
-if (NEXT && NEXT.release) {
-	const end = Date.parse(NEXT.release);
-	$('#cd-ver').textContent = NEXT.version;
-	$('#cd-nums').innerHTML = ['days', 'hours', 'minutes', 'seconds'].map(n => `<div><b></b><span>${n}</span></div>`).join('');
-	const nums = document.querySelectorAll('#cd-nums b');
-	const tick = () => {
-		const s = Math.max(0, Math.ceil((end - Date.now()) / 1000));
-		[s / 86400, s / 3600 % 24, s / 60 % 60, s % 60].forEach((v, i) => { nums[i].innerHTML = String(Math.floor(v)).padStart(2, '0').replace(/\d/g, '<i>$&</i>'); });
-		if (s) return;
-		$('#cd-lead').textContent = 'drops any moment now';
-		$('#cd-nums').hidden = true;
-		clearInterval(timer);
-	};
-	const timer = setInterval(tick, 1000);
-	tick();
-	$('#countdown').hidden = false;
-}
-$('#icons').innerHTML = ICONS.map(([i, n]) => {
-	const soon = NEXT && NEXT.stratagems.includes(i), t = soon ? `${n} (coming in ${NEXT.version})` : n;
-	return `<span${soon ? ` class="soon" data-v="${NEXT.version}"` : ''}><img src="media/icons/${i}.png" width="64" height="64" alt="${t}" title="${t}" loading="lazy"></span>`;
-}).join('');
+$('#icons').innerHTML = ICONS.map(([i, n]) => `<span><img src="media/icons/${i}.png" width="64" height="64" alt="${n}" title="${n}" loading="lazy"></span>`).join('');
 $('#icon-count').textContent = ICONS.length;
 
-// the enemies: the tag of the next version, and on phones only a few of each faction until "Show all" is tapped
+// the enemies: on phones only a few of each faction until "Show all" is tapped
 const TOP = ['scavenger', 'warrior', 'hunter', 'stalker', 'charger', 'bile_titan', 'trooper', 'devastator', 'berserker', 'hulk_bruiser', 'factory_strider', 'vox_engine'];
 for (const grid of document.querySelectorAll('.bugs')) {
 	const all = [...grid.children];
 	for (const f of all) {
 		const z = f.querySelector('.zoom'), id = z.dataset.big.match(/(\w+)\.jpg/)[1];
 		if (TOP.includes(id)) f.classList.add('top');
-		if (NEXT && NEXT.enemies.includes(id)) { z.classList.add('soon'); z.dataset.v = NEXT.version; }
-		if (NEXT && NEXT.models.includes(id)) { z.classList.add('soon'); z.dataset.v = `New model ${NEXT.version}`; }
 	}
 	const more = document.createElement('button');
 	more.type = 'button'; more.className = 'btn more'; more.textContent = `Show all ${all.length}`;
 	more.addEventListener('click', () => { grid.classList.add('all'); more.remove(); });
 	grid.after(more);
 }
-if (NEXT) {
-	const left = { stratagems: NEXT.stratagems.length, enemies: NEXT.enemies.length };
-	for (const el of document.querySelectorAll('[data-next]')) el.textContent = `${left[el.dataset.next]} of them coming in ${NEXT.version}`;
-	$('#next-key').innerHTML = `<i>${NEXT.version}</i> Not in the download yet, coming in the next version.`;
-}
-
 // the enemy photos: a click opens the full-size one; the side arrows, the arrow keys or a swipe go through all of them in
 // order, as the video player does (Marek, 2026-11-10); a click anywhere else, Esc or the cross closes it
 const box = document.getElementById('lightbox');
