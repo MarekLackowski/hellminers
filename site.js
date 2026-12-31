@@ -18,7 +18,6 @@ const SITE = {
 	supporters: [
 		{ name: 'Stube Arkion', tier: 'super_citizen', avatar: 'stube_arkion.jpg' }, // the first Super Citizen (2026-12-20), avatar 192 px
 		{ name: 'Tim Trost', tier: 'veteran', avatar: 'tim_trost.jpg' },
-		{ name: 'Daniel', tier: 'super_citizen', avatar: 'daniel.jpg' },
 		{ name: 'Triston Ryan', tier: 'cadet', avatar: 'triston_ryan.jpg' },
 		{ name: 'ВЕСЕЛУХА', tier: 'cadet', avatar: 'veselukha.jpg' },
 		{ name: 'jayjayheroemerald', tier: 'cadet', avatar: 'jayjayheroemerald.jpg' },
